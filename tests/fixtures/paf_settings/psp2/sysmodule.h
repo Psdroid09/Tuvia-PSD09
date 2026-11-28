@@ -1,0 +1,5 @@
+#pragma once
+enum SceSysmoduleInternalModuleId {SCE_SYSMODULE_INTERNAL_BXCE=1,
+SCE_SYSMODULE_INTERNAL_INI_FILE_PROCESSOR,SCE_SYSMODULE_INTERNAL_COMMON_GUI_DIALOG};
+int sceSysmoduleLoadModuleInternal(SceSysmoduleInternalModuleId);
+int sceSysmoduleIsLoadedInternal(SceSysmoduleInternalModuleId);

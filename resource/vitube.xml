@@ -1,0 +1,2054 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resource version="0.1" type="normal" id="vitube">
+  <pagetable>
+    <page id="main">
+      <plane id="root" style="background">
+        <layout_hint size="960, 544" pos="0, 0" />
+        <plane id="rail" style="paper">
+          <layout_hint size="104, 544" pos="-428, 0" />
+        </plane>
+        <!-- The rail's last pixel column: x=104 belongs to the pages beside the
+             rail, whose headers would cover a line drawn there. -->
+        <plane id="rail_divider" style="divider">
+          <layout_hint size="1, 544" pos="-376.5, 0" />
+        </plane>
+        <corner_button id="nav_search" style="corner_search">
+          <layout_hint align="1, 2" anchor="1, 2" pos="0, -32" />
+          <focus_hint focus_shape="3" down_id="nav_home" />
+        </corner_button>
+        <image_button id="nav_home" style="nav_icon_hit" sound="_common_sound_image_button">
+          <layout_hint size="96, 82" pos="-428, 118" />
+          <focus_hint focus_shape="3" up_id="nav_search" down_id="nav_shorts" />
+          <plane id="icon_nav_home" style="plain_icon" texture="icon_home_selected">
+            <layout_hint size="64, 64" pos="0, 9" />
+          </plane>
+          <text id="label_nav_home" style="nav_caption_active">
+            <layout_hint size="94, 18" pos="0, -32" />
+          </text>
+        </image_button>
+        <image_button id="nav_shorts" style="nav_icon_hit" sound="_common_sound_image_button">
+          <layout_hint size="96, 82" pos="-428, 36" />
+          <focus_hint focus_shape="3" up_id="nav_home" down_id="nav_subs" />
+          <plane id="icon_nav_shorts" style="plain_icon" texture="icon_shorts">
+            <layout_hint size="64, 64" pos="0, 9" />
+          </plane>
+          <text id="label_nav_shorts" style="nav_caption">
+            <layout_hint size="94, 18" pos="0, -32" />
+          </text>
+        </image_button>
+        <image_button id="nav_subs" style="nav_icon_hit" sound="_common_sound_image_button">
+          <layout_hint size="96, 82" pos="-428, -46" />
+          <focus_hint focus_shape="3" up_id="nav_shorts" down_id="nav_account" />
+          <plane id="icon_nav_subs" style="plain_icon" texture="icon_subscriptions">
+            <layout_hint size="64, 64" pos="0, 9" />
+          </plane>
+          <text id="label_nav_subs" style="nav_caption">
+            <layout_hint size="94, 18" pos="0, -32" />
+          </text>
+        </image_button>
+        <image_button id="nav_account" style="nav_icon_hit" sound="_common_sound_image_button">
+          <layout_hint size="96, 82" pos="-428, -128" />
+          <focus_hint focus_shape="3" up_id="nav_subs" down_id="nav_more" />
+          <plane id="icon_nav_account" style="plain_icon" texture="icon_account">
+            <layout_hint size="64, 64" pos="0, 9" />
+          </plane>
+          <text id="label_nav_account" style="nav_caption">
+            <layout_hint size="94, 18" pos="0, -32" />
+          </text>
+        </image_button>
+        <corner_button id="nav_more" style="corner_more_left">
+          <focus_hint focus_shape="3" up_id="nav_account" />
+        </corner_button>
+        <corner_button id="channel_back" style="_common_style_corner_bottom_left">
+          <focus_hint focus_shape="3" up_id="nav_account" />
+        </corner_button>
+        <plane id="shorts_root" style="video_black">
+          <layout_hint size="856, 512" pos="52, -16" />
+          <plane id="shorts_page" style="_common_style_plane_transparent">
+            <layout_hint size="856, 512" />
+            <plane id="shorts_video" style="video_black">
+              <layout_hint size="288, 512" pos="-60, 0" />
+              <plane id="video_frame" style="plain_icon">
+                <layout_hint size="288, 512" />
+              </plane>
+              <plane id="shorts_state_icon" style="plain_icon" texture="icon_shorts_pause">
+                <layout_hint size="96, 96" />
+              </plane>
+              <button id="shorts_tap" style="tap_target">
+                <layout_hint size="288, 512" />
+              </button>
+              <busyindicator id="video_busy" style="busy_dark" texture="_common_texture_busy">
+                <layout_hint size="80, 80" />
+              </busyindicator>
+              <text id="player_status" style="player_caption">
+                <layout_hint size="264, 100" pos="0, 30" />
+              </text>
+              <text id="player_time" style="player_caption">
+                <layout_hint size="270, 26" pos="0, -235" />
+              </text>
+            </plane>
+            <plane id="shorts_actions" style="_common_style_plane_transparent">
+              <layout_hint size="104, 356" pos="-256, 12" />
+              <plane id="shorts_actions_middle" style="shorts_panel">
+                <layout_hint size="104.0000, 308.0000" pos="0.0000, 0.0000" />
+              </plane>
+              <plane id="shorts_actions_bottom_0" style="shorts_panel">
+                <layout_hint size="84.8734, 1.0000" pos="9.5633, -177.5000" />
+              </plane>
+              <plane id="shorts_actions_top_0" style="shorts_panel">
+                <layout_hint size="84.8734, 1.0000" pos="9.5633, 177.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_1" style="shorts_panel">
+                <layout_hint size="88.3516, 1.0000" pos="7.8242, -176.5000" />
+              </plane>
+              <plane id="shorts_actions_top_1" style="shorts_panel">
+                <layout_hint size="88.3516, 1.0000" pos="7.8242, 176.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_2" style="shorts_panel">
+                <layout_hint size="90.6654, 1.0000" pos="6.6673, -175.5000" />
+              </plane>
+              <plane id="shorts_actions_top_2" style="shorts_panel">
+                <layout_hint size="90.6654, 1.0000" pos="6.6673, 175.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_3" style="shorts_panel">
+                <layout_hint size="92.4800, 1.0000" pos="5.7600, -174.5000" />
+              </plane>
+              <plane id="shorts_actions_top_3" style="shorts_panel">
+                <layout_hint size="92.4800, 1.0000" pos="5.7600, 174.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_4" style="shorts_panel">
+                <layout_hint size="93.9911, 1.0000" pos="5.0045, -173.5000" />
+              </plane>
+              <plane id="shorts_actions_top_4" style="shorts_panel">
+                <layout_hint size="93.9911, 1.0000" pos="5.0045, 173.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_5" style="shorts_panel">
+                <layout_hint size="95.2889, 1.0000" pos="4.3556, -172.5000" />
+              </plane>
+              <plane id="shorts_actions_top_5" style="shorts_panel">
+                <layout_hint size="95.2889, 1.0000" pos="4.3556, 172.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_6" style="shorts_panel">
+                <layout_hint size="96.4241, 1.0000" pos="3.7880, -171.5000" />
+              </plane>
+              <plane id="shorts_actions_top_6" style="shorts_panel">
+                <layout_hint size="96.4241, 1.0000" pos="3.7880, 171.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_7" style="shorts_panel">
+                <layout_hint size="97.4284, 1.0000" pos="3.2858, -170.5000" />
+              </plane>
+              <plane id="shorts_actions_top_7" style="shorts_panel">
+                <layout_hint size="97.4284, 1.0000" pos="3.2858, 170.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_8" style="shorts_panel">
+                <layout_hint size="98.3235, 1.0000" pos="2.8383, -169.5000" />
+              </plane>
+              <plane id="shorts_actions_top_8" style="shorts_panel">
+                <layout_hint size="98.3235, 1.0000" pos="2.8383, 169.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_9" style="shorts_panel">
+                <layout_hint size="99.1246, 1.0000" pos="2.4377, -168.5000" />
+              </plane>
+              <plane id="shorts_actions_top_9" style="shorts_panel">
+                <layout_hint size="99.1246, 1.0000" pos="2.4377, 168.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_10" style="shorts_panel">
+                <layout_hint size="99.8431, 1.0000" pos="2.0784, -167.5000" />
+              </plane>
+              <plane id="shorts_actions_top_10" style="shorts_panel">
+                <layout_hint size="99.8431, 1.0000" pos="2.0784, 167.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_11" style="shorts_panel">
+                <layout_hint size="100.4878, 1.0000" pos="1.7561, -166.5000" />
+              </plane>
+              <plane id="shorts_actions_top_11" style="shorts_panel">
+                <layout_hint size="100.4878, 1.0000" pos="1.7561, 166.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_12" style="shorts_panel">
+                <layout_hint size="101.0654, 1.0000" pos="1.4673, -165.5000" />
+              </plane>
+              <plane id="shorts_actions_top_12" style="shorts_panel">
+                <layout_hint size="101.0654, 1.0000" pos="1.4673, 165.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_13" style="shorts_panel">
+                <layout_hint size="101.5812, 1.0000" pos="1.2094, -164.5000" />
+              </plane>
+              <plane id="shorts_actions_top_13" style="shorts_panel">
+                <layout_hint size="101.5812, 1.0000" pos="1.2094, 164.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_14" style="shorts_panel">
+                <layout_hint size="102.0397, 1.0000" pos="0.9801, -163.5000" />
+              </plane>
+              <plane id="shorts_actions_top_14" style="shorts_panel">
+                <layout_hint size="102.0397, 1.0000" pos="0.9801, 163.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_15" style="shorts_panel">
+                <layout_hint size="102.4444, 1.0000" pos="0.7778, -162.5000" />
+              </plane>
+              <plane id="shorts_actions_top_15" style="shorts_panel">
+                <layout_hint size="102.4444, 1.0000" pos="0.7778, 162.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_16" style="shorts_panel">
+                <layout_hint size="102.7980, 1.0000" pos="0.6010, -161.5000" />
+              </plane>
+              <plane id="shorts_actions_top_16" style="shorts_panel">
+                <layout_hint size="102.7980, 1.0000" pos="0.6010, 161.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_17" style="shorts_panel">
+                <layout_hint size="103.1030, 1.0000" pos="0.4485, -160.5000" />
+              </plane>
+              <plane id="shorts_actions_top_17" style="shorts_panel">
+                <layout_hint size="103.1030, 1.0000" pos="0.4485, 160.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_18" style="shorts_panel">
+                <layout_hint size="103.3613, 1.0000" pos="0.3194, -159.5000" />
+              </plane>
+              <plane id="shorts_actions_top_18" style="shorts_panel">
+                <layout_hint size="103.3613, 1.0000" pos="0.3194, 159.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_19" style="shorts_panel">
+                <layout_hint size="103.5744, 1.0000" pos="0.2128, -158.5000" />
+              </plane>
+              <plane id="shorts_actions_top_19" style="shorts_panel">
+                <layout_hint size="103.5744, 1.0000" pos="0.2128, 158.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_20" style="shorts_panel">
+                <layout_hint size="103.7434, 1.0000" pos="0.1283, -157.5000" />
+              </plane>
+              <plane id="shorts_actions_top_20" style="shorts_panel">
+                <layout_hint size="103.7434, 1.0000" pos="0.1283, 157.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_21" style="shorts_panel">
+                <layout_hint size="103.8694, 1.0000" pos="0.0653, -156.5000" />
+              </plane>
+              <plane id="shorts_actions_top_21" style="shorts_panel">
+                <layout_hint size="103.8694, 1.0000" pos="0.0653, 156.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_22" style="shorts_panel">
+                <layout_hint size="103.9531, 1.0000" pos="0.0235, -155.5000" />
+              </plane>
+              <plane id="shorts_actions_top_22" style="shorts_panel">
+                <layout_hint size="103.9531, 1.0000" pos="0.0235, 155.5000" />
+              </plane>
+              <plane id="shorts_actions_bottom_23" style="shorts_panel">
+                <layout_hint size="103.9948, 1.0000" pos="0.0026, -154.5000" />
+              </plane>
+              <plane id="shorts_actions_top_23" style="shorts_panel">
+                <layout_hint size="103.9948, 1.0000" pos="0.0026, 154.5000" />
+              </plane>
+              <image_button id="control_like" style="nav_icon_hit" sound="_common_sound_image_button">
+                <layout_hint size="96, 84" pos="0, 126" />
+                <plane id="icon_like" style="plain_icon" texture="icon_like">
+                  <layout_hint size="64, 64" pos="0, 10" />
+                </plane>
+                <text id="like_count" style="shorts_count">
+                  <layout_hint size="96, 28" pos="0, -30" />
+                </text>
+              </image_button>
+              <image_button id="control_dislike" style="nav_icon_hit" sound="_common_sound_image_button">
+                <layout_hint size="96, 84" pos="0, 38" />
+                <plane id="icon_dislike" style="plain_icon" texture="icon_dislike">
+                  <layout_hint size="64, 64" pos="0, 10" />
+                </plane>
+                <text id="dislike_count" style="shorts_count">
+                  <layout_hint size="96, 28" pos="0, -30" />
+                </text>
+              </image_button>
+              <image_button id="shorts_comments" style="nav_icon_hit" sound="_common_sound_image_button">
+                <layout_hint size="96, 84" pos="0, -50" />
+                <plane id="icon_message" style="plain_icon" texture="icon_message">
+                  <layout_hint size="64, 64" pos="0, 10" />
+                </plane>
+                <text id="shorts_comment_count" style="shorts_count">
+                  <layout_hint size="96, 28" pos="0, -30" />
+                </text>
+              </image_button>
+              <image_button id="control_share" style="nav_icon_hit" sound="_common_sound_image_button">
+                <layout_hint size="96, 84" pos="0, -138" />
+                <plane id="icon_share" style="plain_icon" texture="icon_share">
+                  <layout_hint size="64, 64" pos="0, 10" />
+                </plane>
+              </image_button>
+            </plane>
+            <plane id="shorts_side" style="_common_style_plane_transparent">
+              <layout_hint size="344, 512" pos="256, 0" />
+              <plane id="shorts_side_background" style="shorts_panel">
+                <layout_hint size="344, 512" />
+              </plane>
+              <plane id="watch_avatar" style="plain_icon" texture="icon_account">
+                <layout_hint size="44, 44" pos="-128, 222" />
+              </plane>
+              <text id="watch_channel" style="shorts_byline">
+                <layout_hint size="138, 40" pos="-30, 222" />
+              </text>
+              <button id="open_channel" style="tab_hit" sound="_common_sound_button_enter">
+                <layout_hint size="194, 48" pos="-66, 222" />
+              </button>
+              <button id="control_subscribe" style="shorts_subscribe" sound="_common_sound_button_enter">
+                <layout_hint size="128, 44" pos="100, 222" />
+                <plane id="shorts_subscribe_sheen" style="plain_icon" texture="_common_texture_button">
+                  <layout_hint adjust="1, 1" />
+                </plane>
+              </button>
+              <button id="control_subscription_status" style="subscription_status_button">
+                <layout_hint size="128, 44" pos="100, 222" />
+              </button>
+              <image_button id="control_notification" style="player_icon_hit" sound="_common_sound_image_button">
+                <layout_hint size="36, 44" pos="17, 222" />
+                <plane id="notification_icon" style="plain_icon" texture="icon_notification"><layout_hint size="30, 30" /></plane>
+              </image_button>
+              <button id="shorts_portrait_title_toggle" style="tap_target">
+                <layout_hint size="352, 55" pos="15, -193" />
+                <text id="shorts_portrait_title" style="shorts_title">
+                  <layout_hint size="316, 52" pos="-10, 0" />
+                </text>
+              </button>
+              <plane id="shorts_portrait_description_background" style="shorts_panel">
+                <layout_hint size="344, 444" />
+              </plane>
+              <list_view id="shorts_description_scroll" style="video_grid">
+                <layout_hint size="344, 444" pos="0, -34" />
+              </list_view>
+              <!-- A zero-range ListView scissors its header: rows scrolled out of the sheet
+                   and the sheet sliding in from below stay inside this box. -->
+              <list_view id="comments_viewport" style="video_grid">
+                <layout_hint size="344, 444" pos="0, -34" />
+              </list_view>
+              <plane id="comments_clip" style="_common_style_plane_transparent">
+                <layout_hint size="344, 444" />
+              <plane id="comments_panel" style="paper">
+                <layout_hint size="344, 444" pos="0, -34" />
+                <button id="comment_sort" style="comment_sort" sound="_common_sound_button_enter">
+                  <layout_hint size="344, 40" />
+                  <plane id="icon_comment_sort" style="plain_icon" texture="icon_filter">
+                    <layout_hint size="32, 32" pos="117, 0" />
+                  </plane>
+                </button>
+                <button id="comment_back" style="flat_button" sound="_common_sound_button_enter">
+                  <layout_hint size="328, 34" align="1, 2" anchor="1, 2" pos="8, -4" />
+                </button>
+                <list_view id="comment_list" style="video_grid">
+                  <layout_hint size="344, 442" align="1, 2" anchor="1, 2" pos="0, -2" />
+                </list_view>
+                <list_view id="reply_list" style="video_grid">
+                  <layout_hint size="344, 402" align="1, 2" anchor="1, 2" pos="0, -42" />
+                </list_view>
+                <text id="comments_empty" style="body">
+                  <layout_hint size="330, 180" pos="0, 25" />
+                </text>
+                <button id="comment_retry_button" style="flat_button" sound="_common_sound_button_enter">
+                  <layout_hint size="328, 38" align="1, 2" anchor="1, 2" pos="8, -404" />
+                </button>
+                <busyindicator id="comments_busy" style="busy_light" texture="_common_texture_busy">
+                  <layout_hint size="80, 80" pos="0, 0" />
+                </busyindicator>
+                <busyindicator id="comments_more_busy" style="busy_small" texture="_common_texture_busy">
+                  <layout_hint size="44, 44" pos="0, -196" />
+                </busyindicator>
+              </plane>
+              </plane>
+            </plane>
+
+
+          </plane>
+          <plane id="shorts_preview" style="_common_style_plane_transparent">
+            <layout_hint size="856, 512" />
+            <plane id="shorts_preview_shorts_video" style="video_black">
+              <layout_hint size="288, 512" pos="-60, 0" />
+              <plane id="shorts_preview_video_frame" style="plain_icon">
+                <layout_hint size="288, 512" />
+              </plane>
+              <button id="shorts_preview_shorts_tap" style="tap_target">
+                <layout_hint size="288, 512" />
+              </button>
+              <busyindicator id="shorts_preview_video_busy" style="busy_dark" texture="_common_texture_busy">
+                <layout_hint size="80, 80" />
+              </busyindicator>
+              <text id="shorts_preview_player_status" style="player_caption">
+                <layout_hint size="264, 100" pos="0, 30" />
+              </text>
+              <text id="shorts_preview_player_time" style="player_caption">
+                <layout_hint size="270, 26" pos="0, -235" />
+              </text>
+            </plane>
+            <plane id="shorts_preview_shorts_actions" style="_common_style_plane_transparent">
+              <layout_hint size="104, 356" pos="-256, 12" />
+              <plane id="shorts_preview_shorts_actions_middle" style="shorts_panel">
+                <layout_hint size="104.0000, 308.0000" pos="0.0000, 0.0000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_0" style="shorts_panel">
+                <layout_hint size="84.8734, 1.0000" pos="9.5633, -177.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_0" style="shorts_panel">
+                <layout_hint size="84.8734, 1.0000" pos="9.5633, 177.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_1" style="shorts_panel">
+                <layout_hint size="88.3516, 1.0000" pos="7.8242, -176.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_1" style="shorts_panel">
+                <layout_hint size="88.3516, 1.0000" pos="7.8242, 176.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_2" style="shorts_panel">
+                <layout_hint size="90.6654, 1.0000" pos="6.6673, -175.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_2" style="shorts_panel">
+                <layout_hint size="90.6654, 1.0000" pos="6.6673, 175.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_3" style="shorts_panel">
+                <layout_hint size="92.4800, 1.0000" pos="5.7600, -174.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_3" style="shorts_panel">
+                <layout_hint size="92.4800, 1.0000" pos="5.7600, 174.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_4" style="shorts_panel">
+                <layout_hint size="93.9911, 1.0000" pos="5.0045, -173.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_4" style="shorts_panel">
+                <layout_hint size="93.9911, 1.0000" pos="5.0045, 173.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_5" style="shorts_panel">
+                <layout_hint size="95.2889, 1.0000" pos="4.3556, -172.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_5" style="shorts_panel">
+                <layout_hint size="95.2889, 1.0000" pos="4.3556, 172.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_6" style="shorts_panel">
+                <layout_hint size="96.4241, 1.0000" pos="3.7880, -171.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_6" style="shorts_panel">
+                <layout_hint size="96.4241, 1.0000" pos="3.7880, 171.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_7" style="shorts_panel">
+                <layout_hint size="97.4284, 1.0000" pos="3.2858, -170.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_7" style="shorts_panel">
+                <layout_hint size="97.4284, 1.0000" pos="3.2858, 170.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_8" style="shorts_panel">
+                <layout_hint size="98.3235, 1.0000" pos="2.8383, -169.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_8" style="shorts_panel">
+                <layout_hint size="98.3235, 1.0000" pos="2.8383, 169.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_9" style="shorts_panel">
+                <layout_hint size="99.1246, 1.0000" pos="2.4377, -168.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_9" style="shorts_panel">
+                <layout_hint size="99.1246, 1.0000" pos="2.4377, 168.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_10" style="shorts_panel">
+                <layout_hint size="99.8431, 1.0000" pos="2.0784, -167.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_10" style="shorts_panel">
+                <layout_hint size="99.8431, 1.0000" pos="2.0784, 167.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_11" style="shorts_panel">
+                <layout_hint size="100.4878, 1.0000" pos="1.7561, -166.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_11" style="shorts_panel">
+                <layout_hint size="100.4878, 1.0000" pos="1.7561, 166.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_12" style="shorts_panel">
+                <layout_hint size="101.0654, 1.0000" pos="1.4673, -165.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_12" style="shorts_panel">
+                <layout_hint size="101.0654, 1.0000" pos="1.4673, 165.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_13" style="shorts_panel">
+                <layout_hint size="101.5812, 1.0000" pos="1.2094, -164.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_13" style="shorts_panel">
+                <layout_hint size="101.5812, 1.0000" pos="1.2094, 164.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_14" style="shorts_panel">
+                <layout_hint size="102.0397, 1.0000" pos="0.9801, -163.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_14" style="shorts_panel">
+                <layout_hint size="102.0397, 1.0000" pos="0.9801, 163.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_15" style="shorts_panel">
+                <layout_hint size="102.4444, 1.0000" pos="0.7778, -162.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_15" style="shorts_panel">
+                <layout_hint size="102.4444, 1.0000" pos="0.7778, 162.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_16" style="shorts_panel">
+                <layout_hint size="102.7980, 1.0000" pos="0.6010, -161.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_16" style="shorts_panel">
+                <layout_hint size="102.7980, 1.0000" pos="0.6010, 161.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_17" style="shorts_panel">
+                <layout_hint size="103.1030, 1.0000" pos="0.4485, -160.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_17" style="shorts_panel">
+                <layout_hint size="103.1030, 1.0000" pos="0.4485, 160.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_18" style="shorts_panel">
+                <layout_hint size="103.3613, 1.0000" pos="0.3194, -159.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_18" style="shorts_panel">
+                <layout_hint size="103.3613, 1.0000" pos="0.3194, 159.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_19" style="shorts_panel">
+                <layout_hint size="103.5744, 1.0000" pos="0.2128, -158.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_19" style="shorts_panel">
+                <layout_hint size="103.5744, 1.0000" pos="0.2128, 158.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_20" style="shorts_panel">
+                <layout_hint size="103.7434, 1.0000" pos="0.1283, -157.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_20" style="shorts_panel">
+                <layout_hint size="103.7434, 1.0000" pos="0.1283, 157.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_21" style="shorts_panel">
+                <layout_hint size="103.8694, 1.0000" pos="0.0653, -156.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_21" style="shorts_panel">
+                <layout_hint size="103.8694, 1.0000" pos="0.0653, 156.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_22" style="shorts_panel">
+                <layout_hint size="103.9531, 1.0000" pos="0.0235, -155.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_22" style="shorts_panel">
+                <layout_hint size="103.9531, 1.0000" pos="0.0235, 155.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_bottom_23" style="shorts_panel">
+                <layout_hint size="103.9948, 1.0000" pos="0.0026, -154.5000" />
+              </plane>
+              <plane id="shorts_preview_shorts_actions_top_23" style="shorts_panel">
+                <layout_hint size="103.9948, 1.0000" pos="0.0026, 154.5000" />
+              </plane>
+              <image_button id="shorts_preview_control_like" style="nav_icon_hit" sound="_common_sound_image_button">
+                <layout_hint size="96, 84" pos="0, 126" />
+                <plane id="shorts_preview_icon_like" style="plain_icon" texture="icon_like">
+                  <layout_hint size="64, 64" pos="0, 10" />
+                </plane>
+                <text id="shorts_preview_like_count" style="shorts_count">
+                  <layout_hint size="96, 28" pos="0, -30" />
+                </text>
+              </image_button>
+              <image_button id="shorts_preview_control_dislike" style="nav_icon_hit" sound="_common_sound_image_button">
+                <layout_hint size="96, 84" pos="0, 38" />
+                <plane id="shorts_preview_icon_dislike" style="plain_icon" texture="icon_dislike">
+                  <layout_hint size="64, 64" pos="0, 10" />
+                </plane>
+                <text id="shorts_preview_dislike_count" style="shorts_count">
+                  <layout_hint size="96, 28" pos="0, -30" />
+                </text>
+              </image_button>
+              <image_button id="shorts_preview_shorts_comments" style="nav_icon_hit" sound="_common_sound_image_button">
+                <layout_hint size="96, 84" pos="0, -50" />
+                <plane id="shorts_preview_icon_message" style="plain_icon" texture="icon_message">
+                  <layout_hint size="64, 64" pos="0, 10" />
+                </plane>
+                <text id="shorts_preview_shorts_comment_count" style="shorts_count">
+                  <layout_hint size="96, 28" pos="0, -30" />
+                </text>
+              </image_button>
+              <image_button id="shorts_preview_control_share" style="nav_icon_hit" sound="_common_sound_image_button">
+                <layout_hint size="96, 84" pos="0, -138" />
+                <plane id="shorts_preview_icon_share" style="plain_icon" texture="icon_share">
+                  <layout_hint size="64, 64" pos="0, 10" />
+                </plane>
+              </image_button>
+            </plane>
+            <plane id="shorts_preview_shorts_side" style="_common_style_plane_transparent">
+              <layout_hint size="344, 512" pos="256, 0" />
+              <plane id="shorts_preview_shorts_side_background" style="shorts_panel">
+                <layout_hint size="344, 512" />
+              </plane>
+              <plane id="shorts_preview_watch_avatar" style="plain_icon" texture="icon_account">
+                <layout_hint size="44, 44" pos="-128, 222" />
+              </plane>
+              <text id="shorts_preview_watch_channel" style="shorts_byline">
+                <layout_hint size="138, 40" pos="-30, 222" />
+              </text>
+              <button id="shorts_preview_control_subscribe" style="shorts_subscribe" sound="_common_sound_button_enter">
+                <layout_hint size="128, 44" pos="100, 222" />
+                <plane id="shorts_preview_shorts_subscribe_sheen" style="plain_icon" texture="_common_texture_button">
+                  <layout_hint adjust="1, 1" />
+                </plane>
+              </button>
+              <button id="shorts_preview_subscription_status" style="subscription_status_button">
+                <layout_hint size="128, 44" pos="100, 222" />
+                <focus_hint enable="0" />
+              </button>
+              <image_button id="shorts_preview_control_notification" style="player_icon_hit">
+                <layout_hint size="36, 44" pos="17, 222" />
+                <focus_hint enable="0" />
+                <plane id="shorts_preview_notification_icon" style="plain_icon" texture="icon_notification"><layout_hint size="30, 30" /></plane>
+              </image_button>
+              <text id="shorts_preview_shorts_title" style="shorts_title">
+                <layout_hint size="320, 58" pos="0, 165" />
+              </text>
+              <text id="shorts_preview_stats" style="shorts_byline">
+                <layout_hint size="316, 52" pos="0, 90" />
+              </text>
+              <text id="shorts_preview_description" style="shorts_body">
+                <layout_hint size="316, 270" pos="0, -70" />
+              </text>
+            </plane>
+          </plane>
+          <image_button id="shorts_rotate" style="nav_icon_hit" sound="_common_sound_image_button">
+            <layout_hint size="72, 72" pos="-384, 220" />
+            <plane id="shorts_rotate_icon" style="plain_icon" texture="icon_rotate">
+              <layout_hint size="56, 56" />
+            </plane>
+          </image_button>
+          <corner_button id="shorts_portrait_more" style="_common_style_corner_bottom_right" />
+        </plane>
+
+        <text id="home_status" style="muted"><layout_hint size="622, 28" pos="-26, -250" /></text>
+        <plane id="pull_refresh_canvas" style="_common_style_plane_transparent">
+          <layout_hint size="960, 544" />
+          <list_view id="pull_refresh_viewport" style="video_grid"><layout_hint size="72, 144" /></list_view>
+          <plane id="pull_refresh_content" style="_common_style_plane_transparent">
+            <layout_hint size="72, 144" />
+            <busyindicator id="pull_refresh_busy" style="busy_small" texture="_common_texture_busy">
+              <layout_hint size="48, 48" pos="0, 96" />
+            </busyindicator>
+          </plane>
+        </plane>
+        <!-- One native plane renders the continuous procedural header ramp. -->
+        <plane id="home_header" style="_common_style_plane_transparent">
+          <layout_hint size="856, 84" pos="52, 198" />
+          <plane id="home_header_gradient" style="plain_icon" texture="_common_texture_transparent">
+            <layout_hint size="856, 84" />
+          </plane>
+          <plane id="home_header_solid" style="background"><layout_hint size="856, 84" /></plane>
+          <button id="home_header_shield" style="header_shield">
+            <layout_hint size="856, 84" />
+            <focus_hint enable="0" />
+          </button>
+          <plane id="brand" style="brand_image">
+            <layout_hint size="120, 50" pos="-334, 3" />
+          </plane>
+          <text id="history_heading" style="account_row_label">
+            <layout_hint size="250, 54" pos="-126, 3" />
+          </text>
+          <button id="search_result_query" style="tab_hit" sound="_common_sound_button_enter">
+            <layout_hint size="582, 54" pos="33, 3" />
+            <focus_hint focus_shape="3" />
+            <plane id="search_result_icon" style="plain_icon" texture="icon_search_submit_pressed">
+              <layout_hint size="52, 52" pos="-264, 0" />
+            </plane>
+            <text id="search_result_term" style="search_query_label">
+              <layout_hint size="518, 54" pos="31, 0" />
+            </text>
+          </button>
+          <image_button id="search_result_filter" style="nav_icon_hit" sound="_common_sound_image_button">
+            <layout_hint size="64, 54" pos="380, 3" />
+            <plane id="search_result_filter_icon" style="plain_icon" texture="icon_filter">
+              <layout_hint size="52, 52" />
+            </plane>
+          </image_button>
+          <button id="tab_all" style="tab_hit" sound="_common_sound_button_enter">
+            <layout_hint size="80, 54" pos="-200, 3" />
+            <focus_hint focus_shape="3" right_id="tab_news" />
+            <text id="label_all" style="tab_selected">
+              <layout_hint size="80, 54" pos="0, 0" />
+            </text>
+          </button>
+          <button id="tab_news" style="tab_hit" sound="_common_sound_button_enter">
+            <layout_hint size="100, 54" pos="-92, 3" />
+            <focus_hint focus_shape="3" left_id="tab_all" right_id="tab_podcasts" />
+            <text id="label_news" style="tab_label">
+              <layout_hint size="100, 54" pos="0, 0" />
+            </text>
+          </button>
+          <button id="tab_podcasts" style="tab_hit" sound="_common_sound_button_enter">
+            <layout_hint size="150, 54" pos="57, 3" />
+            <focus_hint focus_shape="3" left_id="tab_news" right_id="tab_music" />
+            <text id="label_podcasts" style="tab_label">
+              <layout_hint size="150, 54" pos="0, 0" />
+            </text>
+          </button>
+          <button id="tab_music" style="tab_hit" sound="_common_sound_button_enter">
+            <layout_hint size="108, 54" pos="204, 3" />
+            <focus_hint focus_shape="3" left_id="tab_podcasts" right_id="tab_live" />
+            <text id="label_music" style="tab_label">
+              <layout_hint size="108, 54" pos="0, 0" />
+            </text>
+          </button>
+          <button id="tab_live" style="tab_hit" sound="_common_sound_button_enter">
+            <layout_hint size="92, 54" pos="320, 3" />
+            <focus_hint focus_shape="3" left_id="tab_music" />
+            <text id="label_live" style="tab_label">
+              <layout_hint size="92, 54" pos="0, 0" />
+            </text>
+          </button>
+        </plane>
+        <list_view id="subscription_strip" style="video_grid">
+          <layout_hint size="680, 72" pos="140, 201" />
+        </list_view>
+        <button id="subscription_brand_cover" style="header_shield">
+          <layout_hint size="176, 84" pos="-288, 198" />
+          <focus_hint enable="0" />
+          <plane id="subscription_brand" style="brand_image">
+            <layout_hint size="120, 50" pos="6, 3" />
+          </plane>
+        </button>
+      </plane>
+    </page>
+    <page id="watch">
+      <plane id="watch_root" style="paper">
+        <layout_hint size="960, 544" pos="0, 0" />
+        <list_view id="watch_details_scroll" style="video_grid">
+          <layout_hint size="576, 512" pos="-192, -16" />
+        </list_view>
+        <plane id="watch_details_content" style="_common_style_plane_transparent">
+          <layout_hint size="576, 512" />
+          <plane id="watch_video_slot" style="_common_style_plane_transparent">
+            <layout_hint size="576, 324" align="1, 2" anchor="1, 2" />
+            <plane id="video" style="video_black">
+              <layout_hint size="576, 324" pos="0, 0" />
+              <plane id="video_frame" style="plain_icon"><layout_hint size="576, 324" pos="0, 0" /></plane>
+              <button id="video_tap" style="tap_target">
+                <layout_hint size="576, 324" pos="0, 0" />
+                <focus_hint enable="0" />
+                <plane id="video_controls" style="_common_style_plane_transparent">
+                  <layout_hint size="576, 324" pos="0, 0" />
+                  <image_button id="control_play" style="player_icon_hit" sound="_common_sound_image_button">
+                    <layout_hint size="52, 52" pos="-238, -90" />
+                    <plane id="icon_control_play" style="plain_icon" texture="icon_play"><layout_hint size="36, 36" pos="0, 0" /></plane>
+                  </image_button>
+                  <image_button id="control_fullscreen" style="player_icon_hit" sound="_common_sound_image_button">
+                    <layout_hint size="52, 52" pos="238, -90" />
+                    <plane id="icon_control_fullscreen" style="plain_icon" texture="icon_fullscreen"><layout_hint size="36, 36" pos="0, 0" /></plane>
+                  </image_button>
+                  <text id="player_status" style="player_caption">
+                    <layout_hint size="520, 72" pos="0, 72" />
+                  </text>
+                  <text id="player_time" style="player_caption">
+                    <layout_hint size="300, 28" pos="0, -141" />
+                  </text>
+                  <button id="player_live" style="tap_target">
+                    <layout_hint size="132, 38" pos="0, -126" />
+                    <focus_hint enable="0" />
+                    <plane id="player_live_on" style="plain_icon" texture="icon_live1"><layout_hint size="100, 38" /></plane>
+                    <plane id="player_live_pulse" style="plain_icon" texture="icon_live2"><layout_hint size="100, 38" /></plane>
+                    <plane id="player_live_behind" style="plain_icon" texture="icon_live3"><layout_hint size="100, 38" /></plane>
+                  </button>
+                  <progressbar_touch id="progress" style="player_progress_red">
+                    <layout_hint size="528, 12" pos="0, -110" />
+                  </progressbar_touch>
+                </plane>
+              </button>
+              <busyindicator id="video_busy" style="busy_dark" texture="_common_texture_busy">
+                <layout_hint size="80, 80" pos="0, 0" />
+              </busyindicator>
+            </plane>
+          </plane>
+          <plane id="watch_details_header" style="_common_style_plane_transparent">
+            <layout_hint size="576, 188" align="1, 2" anchor="1, 2" pos="0, -324" />
+            <text id="watch_title" style="watch_title">
+              <layout_hint size="526, 42" pos="-1, 63" />
+            </text>
+            <image_button id="control_like" style="nav_icon_hit" sound="_common_sound_image_button">
+              <layout_hint size="128, 52" pos="-200, 14" />
+              <focus_hint focus_shape="3" right_id="control_dislike" up_id="control_play" down_id="control_subscribe" />
+              <plane id="icon_like" style="plain_icon" texture="icon_like"><layout_hint size="44, 44" pos="-38, 0" /></plane>
+              <text id="like_count" style="action_count">
+                <layout_hint size="76, 30" pos="26, 0" />
+              </text>
+            </image_button>
+            <image_button id="control_dislike" style="nav_icon_hit" sound="_common_sound_image_button">
+              <layout_hint size="128, 52" pos="-60, 14" />
+              <focus_hint focus_shape="3" left_id="control_like" right_id="control_share" up_id="control_play" down_id="control_subscribe" />
+              <plane id="icon_dislike" style="plain_icon" texture="icon_dislike"><layout_hint size="44, 44" pos="-38, 0" /></plane>
+              <text id="dislike_count" style="action_count">
+                <layout_hint size="76, 30" pos="26, 0" />
+              </text>
+            </image_button>
+            <image_button id="control_share" style="nav_icon_hit" sound="_common_sound_image_button">
+              <layout_hint size="52, 52" pos="170, 14" />
+              <focus_hint focus_shape="3" left_id="control_dislike" right_id="control_download" up_id="control_fullscreen" down_id="control_subscribe" />
+              <plane id="icon_share" style="plain_icon" texture="icon_share"><layout_hint size="44, 44" /></plane>
+            </image_button>
+            <image_button id="control_download" style="nav_icon_hit" sound="_common_sound_image_button">
+              <layout_hint size="52, 52" pos="238, 14" />
+              <focus_hint focus_shape="3" left_id="control_share" up_id="control_fullscreen" down_id="control_subscribe" />
+              <plane id="icon_download" style="plain_icon" texture="icon_download"><layout_hint size="44, 44" /></plane>
+            </image_button>
+            <text id="download_status" style="download_caption">
+              <layout_hint size="52, 20" pos="238, -22" />
+            </text>
+            <text id="watch_channel" style="watch_channel_name">
+              <layout_hint size="248, 32" pos="-86, -44" />
+            </text>
+            <text id="watch_meta" style="muted">
+              <layout_hint size="248, 22" pos="-86, -73" />
+            </text>
+            <plane id="watch_avatar" style="plain_icon" texture="icon_account"><layout_hint size="44, 44" pos="-242, -54" /></plane>
+            <button id="open_channel" style="tab_hit" sound="_common_sound_button_enter">
+              <layout_hint size="296, 54" pos="-118, -55" />
+            </button>
+            <button id="control_subscribe" style="subscribe_native" sound="_common_sound_button_enter">
+              <layout_hint size="184, 54" pos="172, -57" />
+              <focus_hint focus_shape="3" />
+              <plane id="subscribe_sheen" style="plain_icon" texture="_common_texture_button"><layout_hint adjust="1, 1" /></plane>
+            </button>
+            <button id="control_subscription_status" style="watch_subscription_status_button">
+              <layout_hint size="184, 54" pos="172, -57" />
+              <focus_hint focus_shape="3" />
+            </button>
+            <image_button id="control_notification" style="player_icon_hit" sound="_common_sound_image_button">
+              <layout_hint size="40, 54" pos="59, -57" />
+              <plane id="notification_icon" style="plain_icon" texture="icon_notification"><layout_hint size="34, 34" /></plane>
+            </image_button>
+          </plane>
+          <text id="watch_description_stats" style="watch_description_stats">
+            <layout_hint size="528, 40" align="1, 2" anchor="1, 2" pos="24, -520" />
+          </text>
+          <text id="watch_description" style="watch_description">
+            <layout_hint size="528, 12288" align="1, 2" anchor="1, 2" pos="24, -568" />
+          </text>
+          <button id="watch_details_retry" style="_common_default_style_button" sound="_common_sound_button_enter">
+            <layout_hint size="200, 54" align="1, 2" anchor="1, 2" pos="24, -600" />
+            <focus_hint focus_shape="3" />
+          </button>
+        </plane>
+        <plane id="watch_tabs_backdrop" style="paper"><layout_hint size="384, 64" pos="288, 208" /></plane>
+        <list_view id="watch_side_viewport" style="video_grid">
+          <layout_hint size="384, 512" pos="288, -16" />
+        </list_view>
+        <plane id="watch_side_content" style="_common_style_plane_transparent">
+          <layout_hint size="384, 512" pos="0, 0" />
+          <plane id="watch_suggested_page" style="_common_style_plane_transparent">
+            <layout_hint size="384, 512" pos="0, 0" />
+            <list_view id="suggested_list" style="video_grid">
+              <layout_hint size="366, 512" pos="-1, 0" />
+            </list_view>
+            <plane id="suggested_inset" style="_common_style_plane_transparent"><layout_hint size="366, 78" /></plane>
+            <text id="suggested_empty" style="body">
+              <layout_hint size="320, 150" pos="0, 87" />
+            </text>
+            <button id="open_original_video" style="_common_default_style_button" sound="_common_sound_button_enter">
+              <layout_hint size="302, 50" pos="0, 82" />
+              <focus_hint focus_shape="3" />
+            </button>
+          </plane>
+          <plane id="comments_panel" style="_common_style_plane_transparent">
+            <layout_hint size="366, 512" pos="383, 0" />
+            <plane id="watch_comment_header" style="_common_style_plane_transparent">
+              <layout_hint size="366, 106" />
+              <button id="comment_sort" style="comment_sort" sound="_common_sound_button_enter">
+                <layout_hint size="366, 40" align="1, 2" anchor="1, 2" pos="0, -66" />
+                <plane id="icon_comment_sort" style="plain_icon" texture="icon_filter"><layout_hint size="32, 32" pos="117, 0" /></plane>
+              </button>
+            </plane>
+            <plane id="watch_reply_header" style="_common_style_plane_transparent">
+              <layout_hint size="366, 106" />
+              <button id="comment_back" style="flat_button" sound="_common_sound_button_enter">
+                <layout_hint size="350, 34" align="1, 2" anchor="1, 2" pos="8, -68" />
+              </button>
+            </plane>
+            <list_view id="comment_list" style="video_grid">
+              <layout_hint size="366, 512" align="1, 2" anchor="1, 2" pos="0, 0" />
+            </list_view>
+            <list_view id="reply_list" style="video_grid">
+              <layout_hint size="366, 512" align="1, 2" anchor="1, 2" pos="0, 0" />
+            </list_view>
+            <text id="comments_empty" style="body">
+              <layout_hint size="330, 180" pos="0, 25" />
+            </text>
+            <button id="comment_retry_button" style="flat_button" sound="_common_sound_button_enter">
+              <layout_hint size="350, 38" align="1, 2" anchor="1, 2" pos="8, -468" />
+            </button>
+            <busyindicator id="comments_busy" style="busy_light" texture="_common_texture_busy">
+              <layout_hint size="80, 80" pos="0, 0" />
+            </busyindicator>
+            <busyindicator id="comments_more_busy" style="busy_small" texture="_common_texture_busy">
+              <layout_hint size="44, 44" pos="0, -229" />
+            </busyindicator>
+          </plane>
+        </plane>
+        <list_view id="watch_tabs_viewport" style="video_grid">
+          <layout_hint size="384, 64" pos="288, 208" />
+        </list_view>
+        <plane id="watch_tabs" style="_common_style_plane_transparent">
+          <layout_hint size="384, 64" pos="0, 0" />
+          <plane id="watch_tabs_background" style="_common_style_plane_transparent">
+            <layout_hint size="384, 64" />
+            <plane id="watch_tabs_background_left" style="_common_style_plane_transparent">
+              <layout_hint size="192, 64" pos="-96, 0" />
+              <plane id="watch_tabs_gray_left" style="watch_tabs_bg_left"><layout_hint size="192, 51" pos="0, 6.5" /></plane>
+              <plane id="watch_tabs_gray_left_lift" style="watch_tabs_bg_lift"><layout_hint size="192, 51" pos="0, 6.5" /></plane>
+              <plane id="watch_tabs_bottom_left_51" style="watch_tabs_bottom_left_51"><layout_hint size="191, 6" pos="-0.5, -22" /></plane>
+              <plane id="watch_tabs_bottom_left_51_lift" style="watch_tabs_bg_lift"><layout_hint size="191, 6" pos="-0.5, -22" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_51_00" style="watch_tabs_bottom_edge_left_51_00"><layout_hint size="1, 1" pos="95.5, -19.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_52_00" style="watch_tabs_bottom_edge_left_52_00"><layout_hint size="1, 1" pos="95.5, -20.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_53_00" style="watch_tabs_bottom_edge_left_53_00"><layout_hint size="1, 1" pos="95.5, -21.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_54_00" style="watch_tabs_bottom_edge_left_54_00"><layout_hint size="1, 1" pos="95.5, -22.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_55_00" style="watch_tabs_bottom_edge_left_55_00"><layout_hint size="1, 1" pos="95.5, -23.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_56_00" style="watch_tabs_bottom_edge_left_56_00"><layout_hint size="1, 1" pos="95.5, -24.5" /></plane>
+              <plane id="watch_tabs_bottom_left_57" style="watch_tabs_bottom_left_57"><layout_hint size="190, 2" pos="-1, -26" /></plane>
+              <plane id="watch_tabs_bottom_left_57_lift" style="watch_tabs_bg_lift"><layout_hint size="190, 2" pos="-1, -26" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_57_01" style="watch_tabs_bottom_edge_left_57_01"><layout_hint size="1, 1" pos="94.5, -25.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_58_01" style="watch_tabs_bottom_edge_left_58_01"><layout_hint size="1, 1" pos="94.5, -26.5" /></plane>
+              <plane id="watch_tabs_bottom_left_59" style="watch_tabs_bottom_left_59"><layout_hint size="189, 1" pos="-1.5, -27.5" /></plane>
+              <plane id="watch_tabs_bottom_left_59_lift" style="watch_tabs_bg_lift"><layout_hint size="189, 1" pos="-1.5, -27.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_59_02" style="watch_tabs_bottom_edge_left_59_02"><layout_hint size="1, 1" pos="93.5, -27.5" /></plane>
+              <plane id="watch_tabs_bottom_left_60" style="watch_tabs_bottom_left_60"><layout_hint size="188, 1" pos="-2.0, -28.5" /></plane>
+              <plane id="watch_tabs_bottom_left_60_lift" style="watch_tabs_bg_lift"><layout_hint size="188, 1" pos="-2.0, -28.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_60_02" style="watch_tabs_bottom_edge_left_60_02"><layout_hint size="1, 1" pos="93.5, -28.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_60_03" style="watch_tabs_bottom_edge_left_60_03"><layout_hint size="1, 1" pos="92.5, -28.5" /></plane>
+              <plane id="watch_tabs_bottom_left_61" style="watch_tabs_bottom_left_61"><layout_hint size="187, 1" pos="-2.5, -29.5" /></plane>
+              <plane id="watch_tabs_bottom_left_61_lift" style="watch_tabs_bg_lift"><layout_hint size="187, 1" pos="-2.5, -29.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_61_03" style="watch_tabs_bottom_edge_left_61_03"><layout_hint size="1, 1" pos="92.5, -29.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_61_04" style="watch_tabs_bottom_edge_left_61_04"><layout_hint size="1, 1" pos="91.5, -29.5" /></plane>
+              <plane id="watch_tabs_bottom_left_62" style="watch_tabs_bottom_left_62"><layout_hint size="185, 1" pos="-3.5, -30.5" /></plane>
+              <plane id="watch_tabs_bottom_left_62_lift" style="watch_tabs_bg_lift"><layout_hint size="185, 1" pos="-3.5, -30.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_62_05" style="watch_tabs_bottom_edge_left_62_05"><layout_hint size="1, 1" pos="90.5, -30.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_62_06" style="watch_tabs_bottom_edge_left_62_06"><layout_hint size="1, 1" pos="89.5, -30.5" /></plane>
+              <plane id="watch_tabs_bottom_left_63" style="watch_tabs_bottom_left_63"><layout_hint size="181, 1" pos="-5.5, -31.5" /></plane>
+              <plane id="watch_tabs_bottom_left_63_lift" style="watch_tabs_bg_lift"><layout_hint size="181, 1" pos="-5.5, -31.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_63_07" style="watch_tabs_bottom_edge_left_63_07"><layout_hint size="1, 1" pos="88.5, -31.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_63_08" style="watch_tabs_bottom_edge_left_63_08"><layout_hint size="1, 1" pos="87.5, -31.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_63_09" style="watch_tabs_bottom_edge_left_63_09"><layout_hint size="1, 1" pos="86.5, -31.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_left_63_10" style="watch_tabs_bottom_edge_left_63_10"><layout_hint size="1, 1" pos="85.5, -31.5" /></plane>
+              <plane id="watch_tabs_corner_left_00" style="watch_tabs_corner_left_00"><layout_hint size="11, 1" pos="101.5, 31.5" /></plane>
+              <plane id="watch_tabs_corner_left_00_lift" style="watch_tabs_bg_lift"><layout_hint size="11, 1" pos="101.5, 31.5" /></plane>
+              <plane id="watch_tabs_corner_left_01" style="watch_tabs_corner_left_01"><layout_hint size="7, 1" pos="99.5, 30.5" /></plane>
+              <plane id="watch_tabs_corner_left_01_lift" style="watch_tabs_bg_lift"><layout_hint size="7, 1" pos="99.5, 30.5" /></plane>
+              <plane id="watch_tabs_corner_left_02" style="watch_tabs_corner_left_02"><layout_hint size="5, 1" pos="98.5, 29.5" /></plane>
+              <plane id="watch_tabs_corner_left_02_lift" style="watch_tabs_bg_lift"><layout_hint size="5, 1" pos="98.5, 29.5" /></plane>
+              <plane id="watch_tabs_corner_left_03" style="watch_tabs_corner_left_03"><layout_hint size="4, 1" pos="98.0, 28.5" /></plane>
+              <plane id="watch_tabs_corner_left_03_lift" style="watch_tabs_bg_lift"><layout_hint size="4, 1" pos="98.0, 28.5" /></plane>
+              <plane id="watch_tabs_corner_left_04" style="watch_tabs_corner_left_04"><layout_hint size="3, 1" pos="97.5, 27.5" /></plane>
+              <plane id="watch_tabs_corner_left_04_lift" style="watch_tabs_bg_lift"><layout_hint size="3, 1" pos="97.5, 27.5" /></plane>
+              <plane id="watch_tabs_corner_left_05" style="watch_tabs_corner_left_05"><layout_hint size="2, 2" pos="97, 26" /></plane>
+              <plane id="watch_tabs_corner_left_05_lift" style="watch_tabs_bg_lift"><layout_hint size="2, 2" pos="97, 26" /></plane>
+              <plane id="watch_tabs_corner_left_07" style="watch_tabs_corner_left_07"><layout_hint size="1, 5" pos="96.5, 22.5" /></plane>
+              <plane id="watch_tabs_corner_left_07_lift" style="watch_tabs_bg_lift"><layout_hint size="1, 5" pos="96.5, 22.5" /></plane>
+            </plane>
+            <plane id="watch_tabs_background_right" style="_common_style_plane_transparent">
+              <layout_hint size="192, 64" pos="96, 0" />
+              <plane id="watch_tabs_gray_right" style="watch_tabs_bg_right"><layout_hint size="192, 51" pos="0, 6.5" /></plane>
+              <plane id="watch_tabs_gray_right_lift" style="watch_tabs_bg_lift"><layout_hint size="192, 51" pos="0, 6.5" /></plane>
+              <plane id="watch_tabs_bottom_right_51" style="watch_tabs_bottom_right_51"><layout_hint size="191, 6" pos="0.5, -22" /></plane>
+              <plane id="watch_tabs_bottom_right_51_lift" style="watch_tabs_bg_lift"><layout_hint size="191, 6" pos="0.5, -22" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_51_00" style="watch_tabs_bottom_edge_right_51_00"><layout_hint size="1, 1" pos="-95.5, -19.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_52_00" style="watch_tabs_bottom_edge_right_52_00"><layout_hint size="1, 1" pos="-95.5, -20.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_53_00" style="watch_tabs_bottom_edge_right_53_00"><layout_hint size="1, 1" pos="-95.5, -21.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_54_00" style="watch_tabs_bottom_edge_right_54_00"><layout_hint size="1, 1" pos="-95.5, -22.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_55_00" style="watch_tabs_bottom_edge_right_55_00"><layout_hint size="1, 1" pos="-95.5, -23.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_56_00" style="watch_tabs_bottom_edge_right_56_00"><layout_hint size="1, 1" pos="-95.5, -24.5" /></plane>
+              <plane id="watch_tabs_bottom_right_57" style="watch_tabs_bottom_right_57"><layout_hint size="190, 2" pos="1, -26" /></plane>
+              <plane id="watch_tabs_bottom_right_57_lift" style="watch_tabs_bg_lift"><layout_hint size="190, 2" pos="1, -26" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_57_01" style="watch_tabs_bottom_edge_right_57_01"><layout_hint size="1, 1" pos="-94.5, -25.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_58_01" style="watch_tabs_bottom_edge_right_58_01"><layout_hint size="1, 1" pos="-94.5, -26.5" /></plane>
+              <plane id="watch_tabs_bottom_right_59" style="watch_tabs_bottom_right_59"><layout_hint size="189, 1" pos="1.5, -27.5" /></plane>
+              <plane id="watch_tabs_bottom_right_59_lift" style="watch_tabs_bg_lift"><layout_hint size="189, 1" pos="1.5, -27.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_59_02" style="watch_tabs_bottom_edge_right_59_02"><layout_hint size="1, 1" pos="-93.5, -27.5" /></plane>
+              <plane id="watch_tabs_bottom_right_60" style="watch_tabs_bottom_right_60"><layout_hint size="188, 1" pos="2.0, -28.5" /></plane>
+              <plane id="watch_tabs_bottom_right_60_lift" style="watch_tabs_bg_lift"><layout_hint size="188, 1" pos="2.0, -28.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_60_02" style="watch_tabs_bottom_edge_right_60_02"><layout_hint size="1, 1" pos="-93.5, -28.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_60_03" style="watch_tabs_bottom_edge_right_60_03"><layout_hint size="1, 1" pos="-92.5, -28.5" /></plane>
+              <plane id="watch_tabs_bottom_right_61" style="watch_tabs_bottom_right_61"><layout_hint size="187, 1" pos="2.5, -29.5" /></plane>
+              <plane id="watch_tabs_bottom_right_61_lift" style="watch_tabs_bg_lift"><layout_hint size="187, 1" pos="2.5, -29.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_61_03" style="watch_tabs_bottom_edge_right_61_03"><layout_hint size="1, 1" pos="-92.5, -29.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_61_04" style="watch_tabs_bottom_edge_right_61_04"><layout_hint size="1, 1" pos="-91.5, -29.5" /></plane>
+              <plane id="watch_tabs_bottom_right_62" style="watch_tabs_bottom_right_62"><layout_hint size="185, 1" pos="3.5, -30.5" /></plane>
+              <plane id="watch_tabs_bottom_right_62_lift" style="watch_tabs_bg_lift"><layout_hint size="185, 1" pos="3.5, -30.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_62_05" style="watch_tabs_bottom_edge_right_62_05"><layout_hint size="1, 1" pos="-90.5, -30.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_62_06" style="watch_tabs_bottom_edge_right_62_06"><layout_hint size="1, 1" pos="-89.5, -30.5" /></plane>
+              <plane id="watch_tabs_bottom_right_63" style="watch_tabs_bottom_right_63"><layout_hint size="181, 1" pos="5.5, -31.5" /></plane>
+              <plane id="watch_tabs_bottom_right_63_lift" style="watch_tabs_bg_lift"><layout_hint size="181, 1" pos="5.5, -31.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_63_07" style="watch_tabs_bottom_edge_right_63_07"><layout_hint size="1, 1" pos="-88.5, -31.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_63_08" style="watch_tabs_bottom_edge_right_63_08"><layout_hint size="1, 1" pos="-87.5, -31.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_63_09" style="watch_tabs_bottom_edge_right_63_09"><layout_hint size="1, 1" pos="-86.5, -31.5" /></plane>
+              <plane id="watch_tabs_bottom_edge_right_63_10" style="watch_tabs_bottom_edge_right_63_10"><layout_hint size="1, 1" pos="-85.5, -31.5" /></plane>
+              <plane id="watch_tabs_corner_right_00" style="watch_tabs_corner_right_00"><layout_hint size="11, 1" pos="-101.5, 31.5" /></plane>
+              <plane id="watch_tabs_corner_right_00_lift" style="watch_tabs_bg_lift"><layout_hint size="11, 1" pos="-101.5, 31.5" /></plane>
+              <plane id="watch_tabs_corner_right_01" style="watch_tabs_corner_right_01"><layout_hint size="7, 1" pos="-99.5, 30.5" /></plane>
+              <plane id="watch_tabs_corner_right_01_lift" style="watch_tabs_bg_lift"><layout_hint size="7, 1" pos="-99.5, 30.5" /></plane>
+              <plane id="watch_tabs_corner_right_02" style="watch_tabs_corner_right_02"><layout_hint size="5, 1" pos="-98.5, 29.5" /></plane>
+              <plane id="watch_tabs_corner_right_02_lift" style="watch_tabs_bg_lift"><layout_hint size="5, 1" pos="-98.5, 29.5" /></plane>
+              <plane id="watch_tabs_corner_right_03" style="watch_tabs_corner_right_03"><layout_hint size="4, 1" pos="-98.0, 28.5" /></plane>
+              <plane id="watch_tabs_corner_right_03_lift" style="watch_tabs_bg_lift"><layout_hint size="4, 1" pos="-98.0, 28.5" /></plane>
+              <plane id="watch_tabs_corner_right_04" style="watch_tabs_corner_right_04"><layout_hint size="3, 1" pos="-97.5, 27.5" /></plane>
+              <plane id="watch_tabs_corner_right_04_lift" style="watch_tabs_bg_lift"><layout_hint size="3, 1" pos="-97.5, 27.5" /></plane>
+              <plane id="watch_tabs_corner_right_05" style="watch_tabs_corner_right_05"><layout_hint size="2, 2" pos="-97, 26" /></plane>
+              <plane id="watch_tabs_corner_right_05_lift" style="watch_tabs_bg_lift"><layout_hint size="2, 2" pos="-97, 26" /></plane>
+              <plane id="watch_tabs_corner_right_07" style="watch_tabs_corner_right_07"><layout_hint size="1, 5" pos="-96.5, 22.5" /></plane>
+              <plane id="watch_tabs_corner_right_07_lift" style="watch_tabs_bg_lift"><layout_hint size="1, 5" pos="-96.5, 22.5" /></plane>
+            </plane>
+          </plane>
+          <plane id="watch_tabs_shadow_suggested" style="_common_style_plane_transparent">
+            <layout_hint size="192, 64" pos="-96, 0" />
+            <plane id="watch_tabs_shadow_suggested_00_00" style="watch_tab_shadow"><layout_hint size="2, 12" pos="93.0, 26.0" alpha="0.2755163" /></plane>
+            <plane id="watch_tabs_shadow_suggested_00_01" style="watch_tab_shadow"><layout_hint size="2, 12" pos="95.0, 26.0" alpha="0.2606273" /></plane>
+            <plane id="watch_tabs_shadow_suggested_00_02" style="watch_tab_shadow"><layout_hint size="2, 12" pos="97.0, 26.0" alpha="0.2206162" /></plane>
+            <plane id="watch_tabs_shadow_suggested_00_03" style="watch_tab_shadow"><layout_hint size="2, 12" pos="99.0, 26.0" alpha="0.1671091" /></plane>
+            <plane id="watch_tabs_shadow_suggested_00_04" style="watch_tab_shadow"><layout_hint size="2, 12" pos="101.0, 26.0" alpha="0.1132682" /></plane>
+            <plane id="watch_tabs_shadow_suggested_00_05" style="watch_tab_shadow"><layout_hint size="2, 12" pos="103.0, 26.0" alpha="0.0687006" /></plane>
+            <plane id="watch_tabs_shadow_suggested_00_06" style="watch_tab_shadow"><layout_hint size="2, 12" pos="105.0, 26.0" alpha="0.0372871" /></plane>
+            <plane id="watch_tabs_shadow_suggested_00_07" style="watch_tab_shadow"><layout_hint size="2, 12" pos="107.0, 26.0" alpha="0.0181093" /></plane>
+            <plane id="watch_tabs_shadow_suggested_00_08" style="watch_tab_shadow"><layout_hint size="2, 12" pos="109.0, 26.0" alpha="0.0078703" /></plane>
+            <plane id="watch_tabs_shadow_suggested_00_09" style="watch_tab_shadow"><layout_hint size="2, 12" pos="111.0, 26.0" alpha="0.0030607" /></plane>
+            <plane id="watch_tabs_shadow_suggested_00_10" style="watch_tab_shadow"><layout_hint size="2, 12" pos="113.0, 26.0" alpha="0.0010651" /></plane>
+            <plane id="watch_tabs_shadow_suggested_00_11" style="watch_tab_shadow"><layout_hint size="2, 12" pos="115.0, 26.0" alpha="0.0003317" /></plane>
+            <plane id="watch_tabs_shadow_suggested_01_00" style="watch_tab_shadow"><layout_hint size="2, 36" pos="95.0, 2.0" alpha="0.2254336" /></plane>
+            <plane id="watch_tabs_shadow_suggested_01_01" style="watch_tab_shadow"><layout_hint size="2, 36" pos="97.0, 2.0" alpha="0.2132510" /></plane>
+            <plane id="watch_tabs_shadow_suggested_01_02" style="watch_tab_shadow"><layout_hint size="2, 36" pos="99.0, 2.0" alpha="0.1805131" /></plane>
+            <plane id="watch_tabs_shadow_suggested_01_03" style="watch_tab_shadow"><layout_hint size="2, 36" pos="101.0, 2.0" alpha="0.1367324" /></plane>
+            <plane id="watch_tabs_shadow_suggested_01_04" style="watch_tab_shadow"><layout_hint size="2, 36" pos="103.0, 2.0" alpha="0.0926785" /></plane>
+            <plane id="watch_tabs_shadow_suggested_01_05" style="watch_tab_shadow"><layout_hint size="2, 36" pos="105.0, 2.0" alpha="0.0562124" /></plane>
+            <plane id="watch_tabs_shadow_suggested_01_06" style="watch_tab_shadow"><layout_hint size="2, 36" pos="107.0, 2.0" alpha="0.0305091" /></plane>
+            <plane id="watch_tabs_shadow_suggested_01_07" style="watch_tab_shadow"><layout_hint size="2, 36" pos="109.0, 2.0" alpha="0.0148174" /></plane>
+            <plane id="watch_tabs_shadow_suggested_01_08" style="watch_tab_shadow"><layout_hint size="2, 36" pos="111.0, 2.0" alpha="0.0064396" /></plane>
+            <plane id="watch_tabs_shadow_suggested_01_09" style="watch_tab_shadow"><layout_hint size="2, 36" pos="113.0, 2.0" alpha="0.0025043" /></plane>
+            <plane id="watch_tabs_shadow_suggested_01_10" style="watch_tab_shadow"><layout_hint size="2, 36" pos="115.0, 2.0" alpha="0.0008715" /></plane>
+            <plane id="watch_tabs_shadow_suggested_01_11" style="watch_tab_shadow"><layout_hint size="2, 36" pos="117.0, 2.0" alpha="0.0002714" /></plane>
+            <plane id="watch_tabs_shadow_suggested_02_00" style="watch_tab_shadow"><layout_hint size="2, 16" pos="95.0, -24.0" alpha="0.1392451" /></plane>
+            <plane id="watch_tabs_shadow_suggested_02_01" style="watch_tab_shadow"><layout_hint size="2, 16" pos="97.0, -24.0" alpha="0.1317202" /></plane>
+            <plane id="watch_tabs_shadow_suggested_02_02" style="watch_tab_shadow"><layout_hint size="2, 16" pos="99.0, -24.0" alpha="0.1114988" /></plane>
+            <plane id="watch_tabs_shadow_suggested_02_03" style="watch_tab_shadow"><layout_hint size="2, 16" pos="101.0, -24.0" alpha="0.0844564" /></plane>
+            <plane id="watch_tabs_shadow_suggested_02_04" style="watch_tab_shadow"><layout_hint size="2, 16" pos="103.0, -24.0" alpha="0.0572454" /></plane>
+            <plane id="watch_tabs_shadow_suggested_02_05" style="watch_tab_shadow"><layout_hint size="2, 16" pos="105.0, -24.0" alpha="0.0347211" /></plane>
+            <plane id="watch_tabs_shadow_suggested_02_06" style="watch_tab_shadow"><layout_hint size="2, 16" pos="107.0, -24.0" alpha="0.0188448" /></plane>
+            <plane id="watch_tabs_shadow_suggested_02_07" style="watch_tab_shadow"><layout_hint size="2, 16" pos="109.0, -24.0" alpha="0.0091524" /></plane>
+            <plane id="watch_tabs_shadow_suggested_02_08" style="watch_tab_shadow"><layout_hint size="2, 16" pos="111.0, -24.0" alpha="0.0039776" /></plane>
+            <plane id="watch_tabs_shadow_suggested_02_09" style="watch_tab_shadow"><layout_hint size="2, 16" pos="113.0, -24.0" alpha="0.0015469" /></plane>
+            <plane id="watch_tabs_shadow_suggested_02_10" style="watch_tab_shadow"><layout_hint size="2, 16" pos="115.0, -24.0" alpha="0.0005383" /></plane>
+            <plane id="watch_tabs_shadow_suggested_02_11" style="watch_tab_shadow"><layout_hint size="2, 16" pos="117.0, -24.0" alpha="0.0001676" /></plane>
+          </plane>
+          <plane id="watch_tabs_shadow_comments" style="_common_style_plane_transparent">
+            <layout_hint size="192, 64" pos="96, 0" />
+            <plane id="watch_tabs_shadow_comments_00_00" style="watch_tab_shadow"><layout_hint size="2, 12" pos="-93.0, 26.0" alpha="0.2755163" /></plane>
+            <plane id="watch_tabs_shadow_comments_00_01" style="watch_tab_shadow"><layout_hint size="2, 12" pos="-95.0, 26.0" alpha="0.2606273" /></plane>
+            <plane id="watch_tabs_shadow_comments_00_02" style="watch_tab_shadow"><layout_hint size="2, 12" pos="-97.0, 26.0" alpha="0.2206162" /></plane>
+            <plane id="watch_tabs_shadow_comments_00_03" style="watch_tab_shadow"><layout_hint size="2, 12" pos="-99.0, 26.0" alpha="0.1671091" /></plane>
+            <plane id="watch_tabs_shadow_comments_00_04" style="watch_tab_shadow"><layout_hint size="2, 12" pos="-101.0, 26.0" alpha="0.1132682" /></plane>
+            <plane id="watch_tabs_shadow_comments_00_05" style="watch_tab_shadow"><layout_hint size="2, 12" pos="-103.0, 26.0" alpha="0.0687006" /></plane>
+            <plane id="watch_tabs_shadow_comments_00_06" style="watch_tab_shadow"><layout_hint size="2, 12" pos="-105.0, 26.0" alpha="0.0372871" /></plane>
+            <plane id="watch_tabs_shadow_comments_00_07" style="watch_tab_shadow"><layout_hint size="2, 12" pos="-107.0, 26.0" alpha="0.0181093" /></plane>
+            <plane id="watch_tabs_shadow_comments_00_08" style="watch_tab_shadow"><layout_hint size="2, 12" pos="-109.0, 26.0" alpha="0.0078703" /></plane>
+            <plane id="watch_tabs_shadow_comments_00_09" style="watch_tab_shadow"><layout_hint size="2, 12" pos="-111.0, 26.0" alpha="0.0030607" /></plane>
+            <plane id="watch_tabs_shadow_comments_00_10" style="watch_tab_shadow"><layout_hint size="2, 12" pos="-113.0, 26.0" alpha="0.0010651" /></plane>
+            <plane id="watch_tabs_shadow_comments_00_11" style="watch_tab_shadow"><layout_hint size="2, 12" pos="-115.0, 26.0" alpha="0.0003317" /></plane>
+            <plane id="watch_tabs_shadow_comments_01_00" style="watch_tab_shadow"><layout_hint size="2, 36" pos="-95.0, 2.0" alpha="0.2254336" /></plane>
+            <plane id="watch_tabs_shadow_comments_01_01" style="watch_tab_shadow"><layout_hint size="2, 36" pos="-97.0, 2.0" alpha="0.2132510" /></plane>
+            <plane id="watch_tabs_shadow_comments_01_02" style="watch_tab_shadow"><layout_hint size="2, 36" pos="-99.0, 2.0" alpha="0.1805131" /></plane>
+            <plane id="watch_tabs_shadow_comments_01_03" style="watch_tab_shadow"><layout_hint size="2, 36" pos="-101.0, 2.0" alpha="0.1367324" /></plane>
+            <plane id="watch_tabs_shadow_comments_01_04" style="watch_tab_shadow"><layout_hint size="2, 36" pos="-103.0, 2.0" alpha="0.0926785" /></plane>
+            <plane id="watch_tabs_shadow_comments_01_05" style="watch_tab_shadow"><layout_hint size="2, 36" pos="-105.0, 2.0" alpha="0.0562124" /></plane>
+            <plane id="watch_tabs_shadow_comments_01_06" style="watch_tab_shadow"><layout_hint size="2, 36" pos="-107.0, 2.0" alpha="0.0305091" /></plane>
+            <plane id="watch_tabs_shadow_comments_01_07" style="watch_tab_shadow"><layout_hint size="2, 36" pos="-109.0, 2.0" alpha="0.0148174" /></plane>
+            <plane id="watch_tabs_shadow_comments_01_08" style="watch_tab_shadow"><layout_hint size="2, 36" pos="-111.0, 2.0" alpha="0.0064396" /></plane>
+            <plane id="watch_tabs_shadow_comments_01_09" style="watch_tab_shadow"><layout_hint size="2, 36" pos="-113.0, 2.0" alpha="0.0025043" /></plane>
+            <plane id="watch_tabs_shadow_comments_01_10" style="watch_tab_shadow"><layout_hint size="2, 36" pos="-115.0, 2.0" alpha="0.0008715" /></plane>
+            <plane id="watch_tabs_shadow_comments_01_11" style="watch_tab_shadow"><layout_hint size="2, 36" pos="-117.0, 2.0" alpha="0.0002714" /></plane>
+            <plane id="watch_tabs_shadow_comments_02_00" style="watch_tab_shadow"><layout_hint size="2, 16" pos="-95.0, -24.0" alpha="0.1392451" /></plane>
+            <plane id="watch_tabs_shadow_comments_02_01" style="watch_tab_shadow"><layout_hint size="2, 16" pos="-97.0, -24.0" alpha="0.1317202" /></plane>
+            <plane id="watch_tabs_shadow_comments_02_02" style="watch_tab_shadow"><layout_hint size="2, 16" pos="-99.0, -24.0" alpha="0.1114988" /></plane>
+            <plane id="watch_tabs_shadow_comments_02_03" style="watch_tab_shadow"><layout_hint size="2, 16" pos="-101.0, -24.0" alpha="0.0844564" /></plane>
+            <plane id="watch_tabs_shadow_comments_02_04" style="watch_tab_shadow"><layout_hint size="2, 16" pos="-103.0, -24.0" alpha="0.0572454" /></plane>
+            <plane id="watch_tabs_shadow_comments_02_05" style="watch_tab_shadow"><layout_hint size="2, 16" pos="-105.0, -24.0" alpha="0.0347211" /></plane>
+            <plane id="watch_tabs_shadow_comments_02_06" style="watch_tab_shadow"><layout_hint size="2, 16" pos="-107.0, -24.0" alpha="0.0188448" /></plane>
+            <plane id="watch_tabs_shadow_comments_02_07" style="watch_tab_shadow"><layout_hint size="2, 16" pos="-109.0, -24.0" alpha="0.0091524" /></plane>
+            <plane id="watch_tabs_shadow_comments_02_08" style="watch_tab_shadow"><layout_hint size="2, 16" pos="-111.0, -24.0" alpha="0.0039776" /></plane>
+            <plane id="watch_tabs_shadow_comments_02_09" style="watch_tab_shadow"><layout_hint size="2, 16" pos="-113.0, -24.0" alpha="0.0015469" /></plane>
+            <plane id="watch_tabs_shadow_comments_02_10" style="watch_tab_shadow"><layout_hint size="2, 16" pos="-115.0, -24.0" alpha="0.0005383" /></plane>
+            <plane id="watch_tabs_shadow_comments_02_11" style="watch_tab_shadow"><layout_hint size="2, 16" pos="-117.0, -24.0" alpha="0.0001676" /></plane>
+          </plane>
+          <plane id="watch_tabs_motion_shadow_left" style="_common_style_plane_transparent">
+            <layout_hint size="214, 64" pos="0, 0" />
+            <plane id="watch_motion_shadow_left_0_0" style="watch_tab_shadow"><layout_hint size="4, 48" pos="-97, 8" alpha="0.2449414" /></plane>
+            <plane id="watch_motion_shadow_left_0_1" style="watch_tab_shadow"><layout_hint size="6, 48" pos="-102, 8" alpha="0.1350499" /></plane>
+            <plane id="watch_motion_shadow_left_0_2" style="watch_tab_shadow"><layout_hint size="14, 48" pos="-112, 8" alpha="0.0134933" /></plane>
+            <plane id="watch_motion_shadow_left_1_0" style="watch_tab_shadow"><layout_hint size="4, 16" pos="-101, -24" alpha="0.0677497" /></plane>
+            <plane id="watch_motion_shadow_left_1_1" style="watch_tab_shadow"><layout_hint size="6, 16" pos="-106, -24" alpha="0.0373542" /></plane>
+            <plane id="watch_motion_shadow_left_1_2" style="watch_tab_shadow"><layout_hint size="14, 16" pos="-116, -24" alpha="0.0037322" /></plane>
+          </plane>
+          <plane id="watch_tabs_motion_shadow_right" style="_common_style_plane_transparent">
+            <layout_hint size="214, 64" pos="0, 0" />
+            <plane id="watch_motion_shadow_right_0_0" style="watch_tab_shadow"><layout_hint size="4, 48" pos="97, 8" alpha="0.2449414" /></plane>
+            <plane id="watch_motion_shadow_right_0_1" style="watch_tab_shadow"><layout_hint size="6, 48" pos="102, 8" alpha="0.1350499" /></plane>
+            <plane id="watch_motion_shadow_right_0_2" style="watch_tab_shadow"><layout_hint size="14, 48" pos="112, 8" alpha="0.0134933" /></plane>
+            <plane id="watch_motion_shadow_right_1_0" style="watch_tab_shadow"><layout_hint size="4, 16" pos="101, -24" alpha="0.0677497" /></plane>
+            <plane id="watch_motion_shadow_right_1_1" style="watch_tab_shadow"><layout_hint size="6, 16" pos="106, -24" alpha="0.0373542" /></plane>
+            <plane id="watch_motion_shadow_right_1_2" style="watch_tab_shadow"><layout_hint size="14, 16" pos="116, -24" alpha="0.0037322" /></plane>
+          </plane>
+          <plane id="watch_tab_selected" style="_common_style_plane_transparent">
+            <layout_hint size="214, 64" pos="-96, 0" />
+            <plane id="watch_tab_flat" style="watch_tab_flat"><layout_hint size="171, 64" pos="-10.5, 0" /></plane>
+            <plane id="watch_tab_inner_left" style="watch_tab_inner_left"><layout_hint size="32, 64" pos="-91, 0" /></plane>
+            <plane id="watch_tab_inner_right" style="watch_tab_inner_right"><layout_hint size="32, 64" pos="91, 0" /></plane>
+          </plane>
+          <button id="watch_suggested" style="watch_tab_button" sound="_common_sound_button_enter">
+            <layout_hint size="192, 64" pos="-96, 0" />
+          </button>
+          <button id="watch_comments" style="watch_tab_button" sound="_common_sound_button_enter">
+            <layout_hint size="192, 64" pos="96, 0" />
+          </button>
+        </plane>
+        <corner_button id="control_more" style="_common_style_corner_bottom_right" />
+        <corner_button id="control_back" style="_common_style_corner_bottom_left" />
+      </plane>
+    </page>
+    <page id="player_options">
+      <button id="popup_dismiss" style="popup_dimmer">
+        <layout_hint size="960, 544" />
+        <focus_hint enable="0" />
+        <plane id="popup_panel" style="_common_style_plane_transparent">
+          <layout_hint anchor="0, 1" align="0, 1" size="252, 132" pos="252, 43" />
+          <plane id="popup_background" style="_common_default_style_plane" texture="_common_texture_option_menu_base_down">
+            <layout_hint adjust="1, 1" />
+          </plane>
+          <button id="popup_quality" style="popup_top"><layout_hint size="240, 60" pos="0, 30" /></button>
+          <button id="popup_speed" style="popup_bottom"><layout_hint size="240, 60" pos="0, -30" /></button>
+          <busyindicator id="popup_quality_busy" style="busy_dark" texture="_common_texture_busy">
+            <layout_hint size="36, 36" pos="0, 30" />
+          </busyindicator>
+        </plane>
+      </button>
+    </page>
+    <page id="post_image_viewer">
+      <plane id="post_image_root" style="video_black">
+        <layout_hint size="960, 544" />
+        <plane id="post_image_full" style="plain_icon"><layout_hint size="920, 488" pos="0, 8" /></plane>
+        <busyindicator id="post_image_busy" style="busy_dark" texture="_common_texture_busy"><layout_hint size="64, 64" /></busyindicator>
+        <text id="post_image_status" style="player_caption"><layout_hint size="760, 60" /></text>
+        <corner_button id="post_image_back" style="_common_style_corner_bottom_left" />
+      </plane>
+    </page>
+    <page id="search">
+      <plane id="search_root" style="paper">
+        <layout_hint size="960, 544" />
+        <text_box id="search_box" style="search_text_box" auto_scroll="1" ime_type="0" edit_mode="1" paste_mode="1" edit_auto_transition_mode="0" max_length="255">
+          <layout_hint size="868, 44" pos="-30, 208" />
+          <focus_hint focus_shape="0" right_id="search_submit" />
+        </text_box>
+        <image_button id="search_submit" style="nav_icon_hit" sound="_common_sound_image_button">
+          <layout_hint size="52, 44" pos="438, 208" />
+          <focus_hint focus_shape="3" left_id="search_box" />
+          <plane id="search_submit_icon" style="plain_icon" texture="icon_search_submit">
+            <layout_hint size="52, 52" />
+          </plane>
+        </image_button>
+        <list_view id="search_history_list" style="video_grid">
+          <layout_hint size="784, 414" pos="0, -31" />
+        </list_view>
+        <text id="search_empty" style="body">
+          <layout_hint size="750, 54" pos="0, 141" />
+        </text>
+        <text id="search_status" style="comment_stamp">
+          <layout_hint size="784, 28" pos="0, -252" />
+        </text>
+        <corner_button id="search_back" style="_common_style_corner_bottom_left" />
+      </plane>
+    </page>
+    <page id="info">
+      <plane id="info_root" style="paper">
+        <layout_hint size="960, 544" pos="0, 0" />
+        <text id="info_title" style="watch_title">
+          <layout_hint size="800, 52" pos="0, 184" />
+        </text>
+        <text id="info_body" style="body">
+          <layout_hint size="800, 220" pos="0, 12" />
+        </text>
+        <button id="info_back" style="flat_button">
+          <layout_hint size="150, 48" pos="-325, -174" />
+        </button>
+        <button id="info_exit" style="flat_button">
+          <layout_hint size="150, 48" pos="-145, -174" />
+        </button>
+      </plane>
+    </page>
+  </pagetable>
+  <templatetable>
+    <template id="search_history_template" fast_open="1">
+      <list_item id="search_history_item" style="transparent_item">
+        <layout_hint size="784, 52" />
+        <button id="search_history_row" style="search_history_button" sound="_common_sound_button_enter">
+          <layout_hint size="784, 51" />
+          <focus_hint focus_shape="3" />
+        </button>
+        <plane id="search_history_divider" style="divider">
+          <layout_hint size="784, 1" pos="0, -25.5" />
+        </plane>
+      </list_item>
+    </template>
+    <template id="home_pager_template" fast_open="1">
+      <plane id="home_pager_page" style="_common_style_plane_transparent">
+        <layout_hint size="960, 544" />
+        <list_view id="home_pager_list" style="video_grid">
+          <layout_hint size="810, 512" pos="44, -16" />
+        </list_view>
+        <plane id="home_pager_header" style="_common_style_plane_transparent">
+          <layout_hint adjust="1,0" size="0, 84" />
+        </plane>
+        <busyindicator id="home_pager_busy" style="busy_light" texture="_common_texture_busy">
+          <layout_hint size="80, 80" pos="52, -32" />
+        </busyindicator>
+        <busyindicator id="home_more_busy" style="busy_small" texture="_common_texture_busy">
+          <layout_hint size="44, 44" pos="44, -245" />
+        </busyindicator>
+      </plane>
+    </template>
+    <template id="search_results_template" fast_open="1">
+      <plane id="search_results_root" style="background">
+        <layout_hint size="856, 512" pos="52, -16" />
+        <list_view id="search_results_list" style="video_grid"><layout_hint size="856, 512" /></list_view>
+        <plane id="search_results_spacer" style="_common_style_plane_transparent">
+          <layout_hint size="856, 84" />
+        </plane>
+        <plane id="search_results_cards_spacer" style="_common_style_plane_transparent">
+          <layout_hint size="856, 0" />
+        </plane>
+        <plane id="search_results_channels_spacer" style="_common_style_plane_transparent">
+          <layout_hint size="856, 0" />
+        </plane>
+        <plane id="search_results_more_spacer" style="_common_style_plane_transparent">
+          <layout_hint size="856, 0" />
+        </plane>
+        <busyindicator id="search_results_busy" style="busy_small" texture="_common_texture_busy">
+          <layout_hint size="48, 48" pos="0, -226" />
+        </busyindicator>
+        <text id="search_results_empty" style="home_card_meta"><layout_hint size="812, 36" pos="0, 90" /></text>
+        <button id="search_results_retry" style="_common_default_style_button" sound="_common_sound_button_enter">
+          <layout_hint size="140, 48" pos="0, 36" />
+        </button>
+      </plane>
+    </template>
+    <template id="search_channel_template" fast_open="1">
+      <list_item id="search_channel_item" style="transparent_item">
+        <layout_hint size="856, 88" />
+        <plane id="search_channel_banner" style="plain_icon"><layout_hint size="856, 122" /></plane>
+        <plane id="search_channel_scrim" style="plain_icon" texture="_common_texture_transparent"><layout_hint size="856, 122" /></plane>
+        <plane id="search_channel_avatar" style="plain_icon" texture="icon_account"><layout_hint size="68, 68" /></plane>
+        <text id="search_channel_name" style="search_channel_title"><layout_hint size="552, 40" /></text>
+        <text id="search_channel_stats" style="channel_profile_metadata"><layout_hint size="552, 23" /></text>
+        <button id="search_channel_open" style="tap_target"><layout_hint size="690, 88" /><focus_hint enable="0" /></button>
+        <button id="channel_subscribe" style="channel_subscribe_button" sound="_common_sound_button_enter">
+          <layout_hint size="112, 32" /><focus_hint focus_shape="3" />
+        </button>
+        <button id="channel_subscription_status" style="subscription_status_button">
+          <layout_hint size="112, 32" /><focus_hint focus_shape="3" />
+        </button>
+        <image_button id="channel_notification" style="player_icon_hit" sound="_common_sound_image_button">
+          <layout_hint size="36, 36" />
+          <plane id="notification_icon" style="plain_icon" texture="icon_notification"><layout_hint size="30, 30" /></plane>
+        </image_button>
+      </list_item>
+    </template>
+    <template id="account_page_template" fast_open="1">
+      <!-- Full-screen, centred frame: PAF's 3D transitions animate around the
+           screen centre, while the page itself keeps its offset beside the rail. -->
+      <plane id="account_page_frame" style="_common_style_plane_transparent">
+        <layout_hint size="960, 544" />
+      <plane id="account_page" style="background">
+        <layout_hint size="856, 512" pos="52, -16" />
+        <list_view id="account_scroll" style="video_grid">
+          <layout_hint size="856, 512" />
+        </list_view>
+        <plane id="account_scroll_header" style="_common_style_plane_transparent">
+          <layout_hint size="856, 762" />
+          <plane id="account_content" style="_common_style_plane_transparent">
+            <layout_hint size="856, 692" pos="0, -35" />
+            <plane id="account_hero" style="_common_style_plane_transparent">
+              <layout_hint size="856, 138" pos="0, 277" />
+              <plane id="account_hero_base" style="account_banner_base"><layout_hint size="856, 138" /></plane>
+              <plane id="account_banner" style="plain_icon"><layout_hint size="856, 138" /></plane>
+              <plane id="account_profile_overlay" style="_common_style_plane_transparent">
+                <layout_hint size="856, 138" />
+                <plane id="account_banner_scrim" style="plain_icon" texture="_common_texture_transparent">
+                  <layout_hint size="856, 138" />
+                </plane>
+                <plane id="account_avatar" style="plain_icon" texture="icon_account"><layout_hint size="82, 82" pos="-349, 5" /></plane>
+                <text id="account_name" style="channel_profile_title"><layout_hint size="640, 38" pos="28, 31" /></text>
+                <text id="account_handle" style="channel_profile_metadata"><layout_hint size="640, 24" pos="28, 3" /></text>
+              </plane>
+              <button id="account_banner_tap" style="tap_target">
+                <layout_hint size="856, 138" />
+                <focus_hint enable="0" />
+              </button>
+            </plane>
+            <plane id="account_history_row" style="_common_style_plane_transparent">
+              <layout_hint size="856, 80" pos="0, 168" />
+              <button id="account_history_fallback" style="tab_hit"><layout_hint size="840, 80" /><focus_hint focus_shape="3" /></button>
+              <text id="account_history_label" style="account_row_label"><layout_hint size="630, 80" pos="4, 0" /></text>
+            </plane>
+            <list_view id="account_history_strip" style="video_grid">
+              <layout_hint size="856, 132" pos="0, 57" />
+            </list_view>
+            <plane id="account_history_right_fade" style="plain_icon" texture="_common_texture_transparent">
+              <layout_hint size="104, 132" pos="376, 57" />
+            </plane>
+            <text id="account_history_empty" style="home_card_meta"><layout_hint size="624, 26" pos="0, 60" /></text>
+            <plane id="account_channel_row" style="_common_style_plane_transparent">
+              <layout_hint size="856, 80" pos="0, -48" />
+              <button id="account_channel_fallback" style="tab_hit"><layout_hint size="840, 80" /><focus_hint focus_shape="3" /></button>
+              <text id="account_channel_label" style="account_row_label"><layout_hint size="630, 80" pos="4, 0" /></text>
+            </plane>
+            <plane id="account_playlists_row" style="_common_style_plane_transparent">
+              <layout_hint size="856, 80" pos="0, -128" />
+              <button id="account_playlists_fallback" style="tab_hit"><layout_hint size="840, 80" /><focus_hint focus_shape="3" /></button>
+              <text id="account_playlists_label" style="account_row_label"><layout_hint size="630, 80" pos="4, 0" /></text>
+            </plane>
+            <plane id="account_downloads_row" style="_common_style_plane_transparent">
+              <layout_hint size="856, 80" pos="0, -208" />
+              <button id="account_downloads_fallback" style="tab_hit"><layout_hint size="840, 80" /><focus_hint focus_shape="3" /></button>
+              <text id="account_downloads_label" style="account_row_label"><layout_hint size="630, 80" pos="4, 0" /></text>
+            </plane>
+            <plane id="account_session_row" style="_common_style_plane_transparent">
+              <layout_hint size="856, 80" pos="0, -288" />
+              <button id="account_session_fallback" style="tab_hit"><layout_hint size="840, 80" /><focus_hint focus_shape="3" /></button>
+              <text id="account_session_label" style="account_row_label"><layout_hint size="630, 80" pos="4, 0" /></text>
+            </plane>
+          </plane>
+        </plane>
+        <plane id="account_header" style="_common_style_plane_transparent">
+          <layout_hint size="856, 70" pos="0, 221" />
+          <plane id="account_header_solid" style="background"><layout_hint size="856, 70" /></plane>
+          <button id="account_header_shield" style="header_shield">
+            <layout_hint size="856, 70" />
+            <focus_hint enable="0" />
+          </button>
+          <plane id="account_brand" style="brand_image"><layout_hint size="120, 50" pos="-334, -4" /></plane>
+        </plane>
+      </plane>
+      </plane>
+    </template>
+    <template id="saved_library_template" fast_open="1">
+      <!-- Full-screen, centred frame: PAF's 3D transitions animate around the
+           screen centre, while the page itself keeps its offset beside the rail. -->
+      <plane id="saved_library_frame" style="_common_style_plane_transparent">
+        <layout_hint size="960, 544" />
+      <plane id="saved_library" style="background">
+        <layout_hint size="856, 512" pos="52, -16" />
+        <plane id="saved_library_brand" style="brand_image"><layout_hint size="120, 50" pos="-334, 217" /></plane>
+        <text id="saved_library_heading" style="account_row_label"><layout_hint size="620, 68" pos="72, 217" /></text>
+        <list_view id="saved_library_list" style="video_grid"><layout_hint size="856, 432" pos="0, -38" /></list_view>
+        <text id="saved_library_empty" style="body"><layout_hint size="624, 60" pos="0, 55" /></text>
+        <button id="saved_library_retry" style="_common_default_style_button" sound="_common_sound_button_enter">
+          <layout_hint size="190, 50" pos="0, -190" />
+        </button>
+        <busyindicator id="saved_library_busy" style="busy_light" texture="_common_texture_busy">
+          <layout_hint size="54, 54" pos="0, -208" />
+        </busyindicator>
+      </plane>
+      </plane>
+    </template>
+    <template id="account_preview_template" fast_open="1">
+      <list_item id="account_preview_item" style="transparent_item">
+        <layout_hint size="157, 132" />
+        <button id="account_preview" style="tab_hit" sound="_common_sound_button_enter">
+          <layout_hint size="140, 128" />
+          <focus_hint focus_shape="3" />
+          <plane id="account_preview_image" style="plain_icon"><layout_hint size="136, 77" pos="0, 24" /></plane>
+          <text id="account_preview_title" style="account_preview_title"><layout_hint size="136, 25" pos="0, -29" /></text>
+          <text id="account_preview_author" style="home_card_meta"><layout_hint size="136, 21" pos="0, -52" /></text>
+        </button>
+      </list_item>
+    </template>
+    <template id="account_history_spacer_template" fast_open="1">
+      <list_item id="account_history_spacer" style="transparent_item">
+        <layout_hint size="104, 132" />
+        <focus_hint enable="0" />
+      </list_item>
+    </template>
+    <template id="channel_page_template" fast_open="1">
+      <plane id="channel_page" style="background">
+        <layout_hint size="856, 512" pos="52, -16" />
+        <plane id="channel_pager" style="_common_style_plane_transparent">
+          <layout_hint size="856, 512" />
+        </plane>
+        <plane id="channel_hero" style="background">
+          <layout_hint size="856, 197" pos="0, 85.5" />
+          <plane id="channel_banner" style="plain_icon"><layout_hint size="856, 143" pos="0, 27" /></plane>
+          <plane id="channel_profile_overlay" style="_common_style_plane_transparent">
+            <layout_hint size="856, 197" />
+            <plane id="channel_banner_scrim" style="plain_icon" texture="_common_texture_transparent">
+              <layout_hint size="856, 143" pos="0, 27" />
+            </plane>
+            <plane id="channel_profile_avatar" style="plain_icon" texture="icon_account"><layout_hint size="100, 100" pos="-325, -27.5" /></plane>
+            <text id="channel_profile_name" style="channel_profile_title"><layout_hint size="650, 38" pos="74, 3" /></text>
+            <text id="channel_profile_stats" style="channel_profile_metadata"><layout_hint size="650, 24" pos="74, -27" /></text>
+            <button id="channel_subscribe" style="channel_subscribe_button" sound="_common_sound_button_enter">
+              <layout_hint size="120, 34" pos="-191, -64" />
+              <focus_hint focus_shape="3" />
+            </button>
+            <button id="channel_subscription_status" style="subscription_status_button">
+              <layout_hint size="120, 34" pos="-151, -64" />
+              <focus_hint focus_shape="3" />
+            </button>
+            <image_button id="channel_notification" style="player_icon_hit" sound="_common_sound_image_button">
+              <layout_hint size="36, 36" pos="-232, -64" />
+              <plane id="notification_icon" style="plain_icon" texture="icon_notification"><layout_hint size="30, 30" /></plane>
+            </image_button>
+          </plane>
+          <button id="channel_banner_tap" style="tap_target">
+            <layout_hint size="856, 143" pos="0, 27" />
+            <focus_hint enable="0" />
+          </button>
+        </plane>
+        <plane id="channel_header" style="_common_style_plane_transparent">
+          <layout_hint size="856, 72" pos="0, 220" />
+          <plane id="channel_header_solid" style="background"><layout_hint size="856, 72" /></plane>
+          <button id="channel_header_shield" style="header_shield">
+            <layout_hint size="856, 72" />
+            <focus_hint enable="0" />
+          </button>
+          <plane id="channel_brand" style="brand_image"><layout_hint size="120, 50" pos="-334, -3" /></plane>
+          <button id="channel_tab_videos" style="tab_hit" sound="_common_sound_button_enter">
+            <layout_hint size="112, 60" pos="-196, 1" />
+            <text id="channel_label_videos" style="tab_selected"><layout_hint adjust="1, 1" /></text>
+          </button>
+          <button id="channel_tab_shorts" style="tab_hit" sound="_common_sound_button_enter">
+            <layout_hint size="112, 60" pos="-68, 1" />
+            <text id="channel_label_shorts" style="tab_label"><layout_hint adjust="1, 1" /></text>
+          </button>
+          <button id="channel_tab_playlists" style="tab_hit" sound="_common_sound_button_enter">
+            <layout_hint size="132, 60" pos="69, 1" />
+            <text id="channel_label_playlists" style="tab_label"><layout_hint adjust="1, 1" /></text>
+          </button>
+          <button id="channel_tab_posts" style="tab_hit" sound="_common_sound_button_enter">
+            <layout_hint size="112, 60" pos="211, 1" />
+            <text id="channel_label_posts" style="tab_label"><layout_hint adjust="1, 1" /></text>
+          </button>
+          <button id="channel_tab_info" style="tab_hit" sound="_common_sound_button_enter">
+            <layout_hint size="112, 60" pos="330, 1" />
+            <text id="channel_label_info" style="tab_label"><layout_hint adjust="1, 1" /></text>
+          </button>
+        </plane>
+      </plane>
+    </template>
+    <template id="channel_pane_template" fast_open="1">
+      <plane id="channel_pane" style="background">
+        <layout_hint size="856, 512" />
+        <list_view id="channel_grid" style="video_grid"><layout_hint size="856, 512" /></list_view>
+        <plane id="channel_scroll_header" style="_common_style_plane_transparent">
+          <layout_hint size="856, 269" />
+          <text id="channel_playlist_heading" style="channel_profile_title">
+            <layout_hint size="812, 42" align="1, 2" anchor="1, 2" pos="22, -271" />
+          </text>
+        </plane>
+        <busyindicator id="channel_busy" style="busy_small" texture="_common_texture_busy">
+          <layout_hint size="48, 48" pos="0, -189.5" />
+        </busyindicator>
+        <text id="channel_empty" style="home_card_meta"><layout_hint size="812, 32" pos="0, -106.5" /></text>
+        <button id="channel_retry" style="_common_default_style_button" sound="_common_sound_button_enter">
+          <layout_hint size="140, 48" pos="0, -150.5" />
+        </button>
+      </plane>
+    </template>
+    <template id="channel_row_template" fast_open="1">
+      <list_item id="channel_row" style="transparent_item">
+        <layout_hint size="856, 104" />
+        <button id="channel_row_open" style="tab_hit" sound="_common_sound_button_enter"><layout_hint adjust="1, 1" /></button>
+        <plane id="channel_row_image" style="channel_row_image_style"><layout_hint size="144, 81" pos="-334, 0" /></plane>
+        <button id="channel_row_image_tap" style="tap_target"><layout_hint size="144, 81" pos="-334, 0" /><focus_hint enable="0" /></button>
+        <text id="channel_row_meta" style="home_card_meta"><layout_hint size="630, 22" pos="80, 31" /></text>
+        <text id="channel_row_text" style="watch_description"><layout_hint size="630, 54" pos="80, -7" /></text>
+        <plane id="channel_row_divider" style="divider"><layout_hint size="812, 1" pos="0, -51" /></plane>
+      </list_item>
+    </template>
+    <template id="share_qr_template" fast_open="1">
+      <box id="share_qr_content" style="_common_default_style_box">
+        <layout_box layout_type="0" size="736, 354" />
+        <plane id="login_qr_image" style="plain_icon"><layout_hint size="270, 270" pos="-215, 0" /></plane>
+        <text id="login_qr_code" style="login_code"><layout_hint size="400, 48" pos="148, 136" /></text>
+        <text id="login_qr_body" style="login_instructions"><layout_hint size="400, 180" pos="148, 16" /></text>
+        <button id="qr_action" style="_common_default_style_button" sound="_common_sound_button_enter">
+          <layout_hint size="336, 52" pos="148, -132" />
+          <focus_hint focus_shape="3" />
+        </button>
+      </box>
+    </template>
+    <template id="download_confirm_template" fast_open="1">
+      <box id="download_confirm_content" style="_common_default_style_box">
+        <layout_box layout_type="0" size="736, 270" />
+        <text id="confirm_body" style="login_instructions"><layout_hint size="664, 164" pos="0, 34" /></text>
+        <button id="confirm_no" style="_common_default_style_button" sound="_common_sound_button_enter">
+          <layout_hint size="290, 52" pos="-159, -84" />
+          <focus_hint focus_shape="3" right_id="confirm_yes" />
+        </button>
+        <button id="confirm_yes" style="_common_default_style_button" sound="_common_sound_button_enter">
+          <layout_hint size="290, 52" pos="159, -84" />
+          <focus_hint focus_shape="3" left_id="confirm_no" />
+        </button>
+      </box>
+    </template>
+    <template id="comment_template" fast_open="1">
+      <list_item id="comment_item" style="transparent_item">
+        <layout_hint size="366, 156" />
+        <button id="comment_open" style="tap_target" sound="_common_sound_button_enter">
+          <layout_hint size="366, 124" align="1, 2" anchor="1, 2" />
+          <focus_hint focus_shape="3" />
+          <plane id="comment_avatar" style="plain_icon" texture="icon_account"><layout_hint size="32, 32" align="1, 2" anchor="1, 2" pos="12, -8" /></plane>
+          <text id="comment_author" style="comment_author"><layout_hint size="298, 24" align="1, 2" anchor="1, 2" pos="56, -6" /></text>
+          <text id="comment_meta" style="comment_stamp"><layout_hint size="298, 20" align="1, 2" anchor="1, 2" pos="56, -32" /></text>
+          <text id="comment_body" style="comment_body_style"><layout_hint size="298, 76" align="1, 2" anchor="1, 2" pos="56, -54" /></text>
+        </button>
+        <button id="comment_replies" style="comment_reply" sound="_common_sound_button_enter">
+          <layout_hint size="298, 28" align="1, 2" anchor="1, 2" pos="56, -124" />
+          <plane id="icon_comment_reply" style="plain_icon" texture="icon_reply">
+            <layout_hint size="32, 32" pos="-133, 0" />
+          </plane>
+        </button>
+        <plane id="comment_divider" style="divider"><layout_hint size="342, 1" pos="0, -77.5" /></plane>
+      </list_item>
+    </template>
+    <template id="home_scrollbar_template" fast_open="1">
+      <scrollbar id="home_scrollbar" style="_common_default_style_scrollbar" scroll_type="0">
+        <layout_hint size="8, 512" pos="477, -16" />
+      </scrollbar>
+    </template>
+    <template id="download_progress_badge_template" fast_open="1">
+      <plane id="download_progress_badge" style="download_progress_badge_style">
+        <layout_hint size="48, 22" pos="98, -55" />
+        <text id="download_progress_text" style="duration_text"><layout_hint size="48, 22" /></text>
+      </plane>
+    </template>
+    <template id="video_card_template" fast_open="1">
+      <list_item id="video_item" style="transparent_item">
+        <layout_hint size="270, 244" />
+        <image_button id="video_card" style="thumbnail" sound="_common_sound_image_button">
+          <layout_hint size="256, 144" align="0, 2" anchor="0, 2" />
+          <focus_hint focus_shape="3" focus_size="256, 144" />
+          <plane id="card_image" style="plain_icon">
+            <layout_hint size="256, 144" pos="0, 0" />
+          </plane>
+          <plane id="card_duration_bg" style="duration_badge">
+            <layout_hint size="60, 22" pos="92, -55" />
+            <text id="card_duration" style="duration_text"><layout_hint size="60, 22" /></text>
+          </plane>
+          <plane id="card_live" style="plain_icon" texture="icon_live0"><layout_hint size="68, 28" pos="88, -52" /></plane>
+        </image_button>
+        <busyindicator id="card_busy" style="busy_small" texture="_common_texture_busy">
+          <layout_hint size="48, 48" pos="0, 50" />
+        </busyindicator>
+        <text id="card_title" style="home_card_title">
+          <layout_hint size="208, 48" align="1, 2" anchor="1, 2" pos="55, -152" />
+        </text>
+        <text id="card_channel" style="home_card_meta">
+          <layout_hint size="208, 18" align="1, 2" anchor="1, 2" pos="55, -202" />
+        </text>
+        <text id="card_meta" style="home_card_meta">
+          <layout_hint size="208, 18" align="1, 2" anchor="1, 2" pos="55, -222" />
+        </text>
+        <plane id="card_avatar" style="plain_icon" texture="icon_account">
+          <layout_hint size="36, 36" align="1, 2" anchor="1, 2" pos="7, -156" />
+        </plane>
+        <button id="card_details_tap" style="tap_target">
+          <layout_hint size="208, 88" align="1, 2" anchor="1, 2" pos="55, -152" />
+          <focus_hint enable="0" />
+        </button>
+        <button id="card_avatar_tap" style="tab_hit" sound="_common_sound_button_enter">
+          <layout_hint size="44, 44" align="1, 2" anchor="1, 2" pos="3, -152" />
+          <focus_hint focus_shape="3" />
+        </button>
+      </list_item>
+    </template>
+    <template id="suggested_template" fast_open="1">
+      <list_item id="suggested_item" style="transparent_item">
+        <layout_hint size="366, 104" />
+        <image_button id="suggested_card" style="thumbnail" sound="_common_sound_image_button">
+          <layout_hint size="160, 92" align="1, 2" anchor="1, 2" pos="4, 0" />
+          <focus_hint focus_shape="3" />
+          <plane id="card_image" style="plain_icon">
+            <layout_hint size="160, 92" pos="0, 0" />
+          </plane>
+        </image_button>
+        <busyindicator id="card_busy" style="busy_small" texture="_common_texture_busy">
+          <layout_hint size="48, 48" pos="-99, 6" />
+        </busyindicator>
+        <text id="card_title" style="card_title"><layout_hint size="184, 66" align="1, 2" anchor="1, 2" pos="174, 0" /></text>
+        <text id="card_meta" style="muted"><layout_hint size="184, 22" align="1, 2" anchor="1, 2" pos="174, -70" /></text>
+      </list_item>
+    </template>
+    <!-- Content for CommonGuiDialog's firmware-owned scroll view, as in
+         NetStream. The dialog frame and close control remain in firmware. -->
+    <template id="login_qr_template" fast_open="1">
+      <box id="login_qr_content" style="_common_default_style_box">
+        <layout_box layout_type="0" size="736, 304" />
+        <plane id="login_qr_image" style="plain_icon">
+          <layout_hint size="270, 270" pos="-215, 0" />
+        </plane>
+        <text id="login_qr_code" style="login_code">
+          <layout_hint size="400, 48" pos="148, 96" />
+        </text>
+        <text id="login_qr_body" style="login_instructions">
+          <layout_hint size="400, 180" pos="148, -36" />
+        </text>
+      </box>
+    </template>
+    <template id="subscription_channel_template" fast_open="1">
+      <list_item id="subscription_channel_item" style="transparent_item">
+        <layout_hint size="68, 64" />
+        <button id="subscription_channel" style="tap_target">
+          <layout_hint size="60, 60" />
+          <plane id="channel_selection" style="dark_icon" texture="_common_texture_button">
+            <layout_hint size="136, 54" pos="34, 0" />
+          </plane>
+          <plane id="channel_avatar" style="plain_icon" texture="icon_account">
+            <layout_hint size="54, 54" pos="0, 0" />
+          </plane>
+          <text id="channel_name" style="subscription_name">
+            <layout_hint size="76, 40" pos="65, 0" />
+          </text>
+          <button id="subscription_profile" style="tab_hit" sound="_common_sound_button_enter">
+            <layout_hint size="96, 54" pos="77, 0" />
+          </button>
+        </button>
+      </list_item>
+    </template>
+    <template id="shorts_info_template" fast_open="1">
+      <list_item id="shorts_description_content" style="transparent_item">
+        <layout_hint size="344, 444" />
+        <button id="shorts_title_toggle" style="tap_target">
+          <layout_hint size="344, 56" align="1, 2" anchor="1, 2" />
+          <text id="shorts_title" style="shorts_title">
+            <layout_hint size="316, 52" align="1, 2" anchor="1, 2" pos="14, -2" />
+          </text>
+          <text id="shorts_title_full" style="shorts_title_full">
+            <layout_hint size="316, 416" align="1, 2" anchor="1, 2" pos="14, -2" />
+          </text>
+        </button>
+        <text id="shorts_stats" style="shorts_body">
+          <layout_hint size="316, 52" align="1, 2" anchor="1, 2" pos="14, -64" />
+        </text>
+        <text id="shorts_description" style="shorts_body">
+          <layout_hint size="316, 12288" align="1, 2" anchor="1, 2" pos="14, -116" />
+        </text>
+      </list_item>
+    </template>
+  </templatetable>
+  <styletable>
+    <style_text id="watch_channel_name" textobj="label">
+      <textobj id="label" font_size="23" font_color="0.12,0.12,0.12,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="0" max_line_count="1" line_pitch="28" enlarge_line_pitch="1" visible_size="276, 32" ellipsis="1" shadow="0" />
+    </style_text>
+    <!-- Opaque firmware rounded fill behind the native button sheen/glow.
+         Tint only the fill so the caption and native glow stay white. -->
+    <style_button id="subscribe_native" bg_obj="background" label_obj="label" glow_obj="glow" left_margin="20" right_margin="20" top_margin="12" bottom_margin="12" adjust_min_size="146, 54">
+      <planeobj id="background" texture0="_common_texture_dialog_fill_white" color="1,0.04,0.04,1" />
+      <textobj id="label" font_size="26" bold="1" font_color="1,1,1,1" align_x="1" align_y="1" adjust_x="1" adjust_y="1" />
+      <planeobj id="glow" texture0="_common_texture_button_glow" blend="2" />
+    </style_button>
+    <style_text id="watch_description_stats" textobj="label">
+      <textobj id="label" font_size="16" font_color="0.12,0.12,0.12,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="1" max_line_count="2" line_pitch="20" enlarge_line_pitch="1" ellipsis="0" shadow="0" />
+    </style_text>
+    <style_text id="watch_description" textobj="label">
+      <textobj id="label" font_size="19" font_color="0.12,0.12,0.12,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="1" max_line_count="512" line_pitch="24" enlarge_line_pitch="1" ellipsis="0" shadow="0" />
+    </style_text>
+    <style_plane id="duration_badge" color="0,0,0,0.9" />
+    <style_plane id="download_progress_badge_style" color="0.34,0.34,0.34,0.94" />
+    <style_text id="duration_text" textobj="label">
+      <textobj id="label" font_size="14" font_color="1,1,1,1" align_x="1" align_y="1" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="home_card_title" textobj="label">
+      <textobj id="label" font_size="19" font_color="0.12,0.12,0.12,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="1" max_line_count="2" line_pitch="22" enlarge_line_pitch="1" visible_size="208, 48" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="home_card_meta" textobj="label">
+      <textobj id="label" font_size="14" font_color="0.47,0.47,0.47,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_button id="comment_reply" bg_obj="background" label_obj="label" glow_obj="focus" left_margin="36">
+      <planeobj id="background" color="0,0,0,0" />
+      <textobj id="label" font_size="20" font_color="0.22,0.22,0.22,1" align_x="0" align_y="1" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" />
+      <planeobj id="focus" texture0="_common_texture_button_glow" blend="1" />
+    </style_button>
+    <style_button id="comment_sort" bg_obj="background" label_obj="label" glow_obj="focus" right_margin="12">
+      <planeobj id="background" color="0,0,0,0" />
+      <textobj id="label" font_size="20" font_color="0.22,0.22,0.22,1" align_x="2" align_y="1" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" />
+      <planeobj id="focus" texture0="_common_texture_button_glow" blend="1" />
+    </style_button>
+    <style_text id="comment_author" textobj="label">
+      <textobj id="label" font_size="19" bold="1" font_color="0.12,0.12,0.12,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="comment_stamp" textobj="label">
+      <textobj id="label" font_size="14" font_color="0.47,0.47,0.47,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="comment_body_style" textobj="label">
+      <textobj id="label" font_size="19" font_color="0.12,0.12,0.12,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="1" max_line_count="4096" line_pitch="24" enlarge_line_pitch="1" ellipsis="0" shadow="0" />
+    </style_text>
+    <style_button id="header_shield" bg_obj="background">
+      <planeobj id="background" color="0,0,0,0" />
+    </style_button>
+    <style_text id="login_code" textobj="label">
+      <textobj id="label" font_size="28" bold="1" font_color="1,1,1,1" align_x="0" align_y="1" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="0" shadow="0" />
+    </style_text>
+    <style_text id="login_instructions" textobj="label">
+      <textobj id="label" font_size="22" font_color="1,1,1,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="1" ellipsis="0" line_space="3" shadow="0" />
+    </style_text>
+    <style_busyindicator id="busy_light" ball_color="0.38, 0.38, 0.38, 1" ball_size="16" />
+    <style_busyindicator id="busy_dark" ball_color="0.78, 0.8, 0.85, 1" ball_size="16" />
+    <style_busyindicator id="busy_small" ball_color="0.45, 0.45, 0.45, 1" ball_size="9" />
+    <!-- A corner button's sound is a sound_corner_button set with a decide sound,
+         not a plain sound: _common_sound_button_enter left it silent (01.67-01.69).
+         The firmware styles use _common_sound_corner_button_back (bottom left)
+         and _common_sound_corner_button_menu (bottom right, options).
+         Corner geometry/parts verified in the console's 3.65 common_resource.rco.
+         layout_type 0 = top left, 2 = bottom left; glyph choice is independent.
+         Textures remain in firmware and are not bundled with this application. -->
+    <style_corner_button id="corner_more_left" layout_type="2" color="1,1,1,1" key_focus="1" focus_in_group="0" direct_key="2" sound="_common_sound_corner_button_menu" bg_obj="bubble" corner_obj="symbol" highlight_obj="highlight" glow_obj="glow">
+      <planeobj id="bubble" texture0="_common_texture_corner_button_base" color="0.16,0.15,0.22,0.8" />
+      <planeobj id="symbol" texture0="_common_texture_corner_option" size="64,64,0" pos="-13,-11,0" />
+      <planeobj id="highlight" texture0="_common_texture_corner_button_highlight" />
+      <planeobj id="glow" texture0="_common_texture_corner_button_glow" blend="2" />
+    </style_corner_button>
+    <style_corner_button id="corner_search" layout_type="0" color="1,1,1,1" key_focus="1" focus_in_group="0" sound="_common_sound_corner_button_menu" bg_obj="bubble" corner_obj="symbol" highlight_obj="highlight" glow_obj="glow">
+      <planeobj id="bubble" texture0="_common_texture_corner_button_base" color="0.16,0.15,0.22,0.8" />
+      <planeobj id="symbol" texture0="icon_search" size="48,48,0" pos="-18,18,0" />
+      <planeobj id="highlight" texture0="_common_texture_corner_button_highlight" />
+      <planeobj id="glow" texture0="_common_texture_corner_button_glow" blend="2" />
+    </style_corner_button>
+    <style_plane id="background" color="0.94,0.94,0.94,1" />
+    <style_plane id="channel_row_image_style" planeobj="image" color="1,1,1,1">
+      <planeobj id="image" scale_mode_x="3" scale_mode_y="3" />
+    </style_plane>
+    <style_text id="channel_profile_title" textobj="label">
+      <textobj id="label" font_size="30" font_color="0.08,0.08,0.08,1" align_x="0" align_y="1" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="search_channel_title" textobj="label">
+      <textobj id="label" font_size="26" line_pitch="30" enlarge_line_pitch="1" word_wrap="0" max_line_count="1" adjust_x="0" adjust_y="0" font_color="0.08,0.08,0.08,1" align_x="0" align_y="1" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="account_row_label" textobj="label">
+      <textobj id="label" font_size="22" font_color="0.1,0.1,0.1,1" align_x="0" align_y="1" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_plane id="account_banner_base" color="0.55,0.55,0.55,1" />
+    <style_text id="account_preview_title" textobj="label">
+      <textobj id="label" font_size="19" font_color="0.1,0.1,0.1,1" align_x="0" align_y="1" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="channel_profile_metadata" textobj="label">
+      <textobj id="label" font_size="17" font_color="0.27,0.27,0.27,1" align_x="0" align_y="1" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_button id="channel_subscribe_button" bg_obj="background" label_obj="label" glow_obj="glow">
+      <planeobj id="background" texture0="_common_texture_dialog_fill_white" color="1,0.04,0.04,1" />
+      <textobj id="label" font_size="17" font_color="1,1,1,1" align_x="1" align_y="1" ellipsis="1" />
+      <planeobj id="glow" texture0="_common_texture_button_glow" blend="2" />
+    </style_button>
+    <style_button id="subscription_status_button" bg_obj="background" label_obj="label" glow_obj="glow">
+      <planeobj id="background" texture0="_common_texture_dialog_fill_white" color="0.42,0.42,0.42,1" />
+      <textobj id="label" font_size="17" font_color="1,1,1,1" align_x="1" align_y="1" ellipsis="1" />
+      <planeobj id="glow" texture0="_common_texture_button_glow" blend="2" />
+    </style_button>
+    <style_button id="watch_subscription_status_button" bg_obj="background" label_obj="label" glow_obj="glow" left_margin="8" right_margin="8">
+      <planeobj id="background" texture0="_common_texture_dialog_fill_white" color="0.42,0.42,0.42,1" />
+      <textobj id="label" font_size="22" font_color="1,1,1,1" align_x="1" align_y="1" word_wrap="0" ellipsis="1" />
+      <planeobj id="glow" texture0="_common_texture_button_glow" blend="2" />
+    </style_button>
+    <style_plane id="paper" color="0.98,0.98,0.98,1" />
+    <style_plane id="divider" color="0.84,0.84,0.84,1" />
+    <style_plane id="video_black" color="0,0,0,1" />
+    <style_plane id="brand_image" planeobj="image" color="1,1,1,1">
+      <planeobj id="image" texture0="tex_home_logo" scale_mode_x="0" scale_mode_y="0" />
+    </style_plane>
+    <style_button id="flat_button" bg_obj="background" label_obj="label" glow_obj="focus">
+      <planeobj id="background" color="0,0,0,0" />
+      <textobj id="label" font_size="21" font_color="0.22,0.22,0.22,1" align_x="1" align_y="1" adjust_x="0" adjust_y="0" ellipsis="1" />
+      <planeobj id="focus" texture0="_common_texture_button_glow" blend="1" />
+    </style_button>
+    <style_text_box id="search_text_box" color="1,1,1,1" textobj="label" planeobj="background" glowobj="focus"
+        left_margin="14" right_margin="14" top_margin="5" bottom_margin="5" sound="_common_sound_text_box">
+      <textobj id="label" font_size="25" font_color="0,0,0,1" align_x="0" align_y="1" word_wrap="0" ellipsis="1" />
+      <planeobj id="background" texture0="_common_texture_text_box" />
+      <planeobj id="focus" texture0="_common_texture_checkbox_textbox_glow" blend="2" />
+    </style_text_box>
+    <style_button id="search_history_button" bg_obj="background" label_obj="label" glow_obj="focus" left_margin="16" right_margin="16">
+      <planeobj id="background" color="0,0,0,0" />
+      <textobj id="label" font_size="23" font_color="0.18,0.18,0.18,1" align_x="0" align_y="1" word_wrap="0" ellipsis="1" />
+      <planeobj id="focus" texture0="_common_texture_list_glow_70px" blend="2" />
+    </style_button>
+    <style_button id="watch_tab_button" bg_obj="background" label_obj="label" glow_obj="focus">
+      <planeobj id="background" color="0,0,0,0" />
+      <textobj id="label" font_size="21" font_color="0.22,0.22,0.22,1" align_x="1" align_y="1" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="0" shadow="0" />
+      <planeobj id="focus" texture0="_common_texture_button_glow" blend="1" />
+    </style_button>
+    <!-- Untextured native quads; alpha is set per band in layout_hint. -->
+    <style_plane id="watch_tab_shadow" color="0,0,0,1" />
+    <style_button id="tab_hit" bg_obj="background" glow_obj="focus">
+      <planeobj id="background" texture0="_common_texture_transparent" />
+      <planeobj id="focus" texture0="_common_texture_button_glow" blend="1" />
+    </style_button>
+    <style_text id="tab_label" textobj="label">
+      <textobj id="label" font_size="27" font_color="0.55,0.55,0.55,1" align_x="1" align_y="1" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" line_space="3" shadow="0" />
+    </style_text>
+    <style_text id="tab_selected" textobj="label">
+      <textobj id="label" font_size="27" font_color="0.05,0.05,0.05,1" align_x="1" align_y="1" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" line_space="3" shadow="0" />
+    </style_text>
+    <style_text id="search_query_label" textobj="label">
+      <textobj id="label" font_size="25" font_color="0,0,0,1" align_x="0" align_y="1" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="watch_title" textobj="label">
+      <textobj id="label" font_size="27" font_color="0.05,0.05,0.05,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" line_space="3" shadow="0" />
+    </style_text>
+    <style_text id="action_count" textobj="label">
+      <textobj id="label" font_size="20" font_color="0.42,0.42,0.42,1" align_x="0" align_y="1" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="download_caption" textobj="label">
+      <textobj id="label" font_size="14" font_color="0.42,0.42,0.42,1" align_x="1" align_y="1" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="body" textobj="label">
+      <textobj id="label" font_size="23" font_color="0.12,0.12,0.12,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="1" ellipsis="1" line_space="3" shadow="0" />
+    </style_text>
+    <style_text id="card_title" textobj="label">
+      <textobj id="label" font_size="19" font_color="0.12,0.12,0.12,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="1" ellipsis="1" line_space="3" shadow="0" />
+    </style_text>
+    <style_text id="muted" textobj="label">
+      <textobj id="label" font_size="16" font_color="0.47,0.47,0.47,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="0" ellipsis="1" line_space="3" shadow="0" />
+    </style_text>
+    <style_list_view id="video_grid" color="0,0,0,0" sbar_v_margin="3,0,0" />
+    <style_list_item id="transparent_item" color="1,1,1,0" />
+    <style_image_button id="thumbnail" bg_obj="thumbnail" glow_obj="focus" layout_type_x="0" layout_type_y="0" color="1,1,1,1">
+      <planeobj id="thumbnail" color="0.55,0.55,0.55,1" scale_mode_x="0" scale_mode_y="0" />
+      <planeobj id="focus" texture0="_common_texture_list_glow_70px" blend="2" />
+    </style_image_button>
+    <style_plane id="plain_icon" planeobj="image" color="1,1,1,1">
+      <planeobj id="image" scale_mode_x="0" scale_mode_y="0" />
+    </style_plane>
+    <style_plane id="dark_icon" planeobj="image" color="0.32,0.32,0.32,1">
+      <planeobj id="image" scale_mode_x="0" scale_mode_y="0" />
+    </style_plane>
+    <style_text id="nav_caption" textobj="label">
+      <textobj id="label" font_size="16" font_color="0.15,0.15,0.15,1" align_x="1" align_y="1" adjust_x="0" adjust_y="0" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="nav_caption_active" textobj="label">
+      <textobj id="label" font_size="16" font_color="0.9,0.05,0.05,1" align_x="1" align_y="1" adjust_x="0" adjust_y="0" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="player_caption" textobj="label">
+      <textobj id="label" font_size="17" font_color="1,1,1,1" align_x="1" align_y="1" adjust_x="0" adjust_y="0" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_progressbar_touch id="player_progress_red" base_obj="seek_base" bar_fore_obj="seek_fill" bar_back_obj="seek_back" signal_obj="seek_signal" glow_obj="seek_focus" base_shadow_obj="seek_base_shadow" bar_shadow_obj="seek_fill_shadow" slider_obj="seek_thumb" slider_glow_obj="seek_thumb_glow" shadow_margin="0, 0" shadow_offset="0, -5">
+      <planeobj id="seek_base" texture0="_common_texture_progressbar_base" scale_mode_y="1" />
+      <planeobj id="seek_fill" texture0="_common_texture_progressbar_bar" scale_mode_y="1" color="1, 0.18, 0.18, 1" />
+      <planeobj id="seek_back" texture0="_common_texture_progressbar_bar_back" scale_mode_y="1" />
+      <planeobj id="seek_signal" texture0="_common_texture_progressbar_signal" scale_mode_y="1" />
+      <planeobj id="seek_focus" texture0="_common_texture_button_glow" blend="2" color="1, 0.18, 0.18, 1" />
+      <planeobj id="seek_base_shadow" texture0="_common_texture_progressbar_shadow" scale_mode_y="1" color="1, 1, 1, 0.7" />
+      <planeobj id="seek_fill_shadow" texture0="_common_texture_progressbar_shadow" scale_mode_y="1" color="0.94, 0.06, 0.06, 0.7" />
+      <planeobj id="seek_thumb" texture0="tex_player_progress_thumb" scale_mode_x="1" scale_mode_y="1" />
+      <planeobj id="seek_thumb_glow" texture0="_common_texture_progressbar_slider_glow" scale_mode_x="1" scale_mode_y="1" scale_value="2.0, 2.0" color="1, 0.18, 0.18, 1" />
+    </style_progressbar_touch>
+    <style_image_button id="nav_icon_hit" bg_obj="background" glow_obj="focus" layout_type_x="0" layout_type_y="0" color="1,1,1,1">
+      <planeobj id="background" texture0="_common_texture_transparent" />
+      <planeobj id="focus" texture0="_common_texture_icon_glow" blend="2" />
+    </style_image_button>
+    <style_image_button id="player_icon_hit" bg_obj="background" glow_obj="focus" layout_type_x="0" layout_type_y="0" color="1,1,1,1">
+      <planeobj id="background" texture0="_common_texture_transparent" />
+      <planeobj id="focus" texture0="_common_texture_icon_glow" blend="2" />
+    </style_image_button>
+    <style_button id="tap_target" bg_obj="background">
+      <planeobj id="background" texture0="_common_texture_transparent" />
+    </style_button>
+    <style_button id="popup_dimmer" bg_obj="background">
+      <planeobj id="background" color="0,0,0,0.3" />
+    </style_button>
+    <style_button id="popup_top" label_obj="label" bg_obj="background" glow_obj="focus" left_margin="20" right_margin="20" top_margin="12" bottom_margin="12" sound="_common_sound_button_enter">
+      <planeobj id="background" texture0="_common_texture_option_menu_button_top" />
+      <textobj id="label" font_size="26" bold="1" align_y="1" align_x="3" />
+      <planeobj id="focus" texture0="_common_texture_option_menu_button_top_glow" blend="2" />
+    </style_button>
+    <style_button id="popup_bottom" label_obj="label" bg_obj="background" glow_obj="focus" left_margin="20" right_margin="20" top_margin="12" bottom_margin="12" sound="_common_sound_button_enter">
+      <planeobj id="background" texture0="_common_texture_option_menu_button_bottom" />
+      <textobj id="label" font_size="26" bold="1" align_y="1" align_x="3" />
+      <planeobj id="focus" texture0="_common_texture_option_menu_button_bottom_glow" blend="2" />
+    </style_button>
+    <style_plane id="shorts_panel" color="0.12,0.12,0.12,1" />
+    <style_text id="shorts_count" textobj="label">
+      <textobj id="label" font_size="20" font_color="0.68,0.68,0.68,1" align_x="1" align_y="1" adjust_x="0" adjust_y="0" word_wrap="0" max_line_count="1" line_pitch="22" enlarge_line_pitch="1" visible_size="96, 28" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="shorts_byline" textobj="label">
+      <textobj id="label" font_size="18" font_color="0.85,0.85,0.85,1" align_x="0" align_y="1" adjust_x="0" adjust_y="0" word_wrap="0" max_line_count="1" line_pitch="22" enlarge_line_pitch="1" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="shorts_title" textobj="label">
+      <textobj id="label" font_size="24" font_color="1,1,1,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="1" max_line_count="2" line_pitch="26" enlarge_line_pitch="1" visible_size="316, 52" ellipsis="1" shadow="0" />
+    </style_text>
+    <style_text id="shorts_body" textobj="label">
+      <textobj id="label" font_size="18" font_color="0.85,0.85,0.85,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="1" max_line_count="512" line_pitch="24" enlarge_line_pitch="1" ellipsis="0" shadow="0" />
+    </style_text>
+    <style_button id="shorts_tab" bg_obj="background" label_obj="label" glow_obj="focus"><planeobj id="background" color="0,0,0,0" /><textobj id="label" font_size="18" font_color="0.85,0.85,0.85,1" align_x="1" align_y="1" ellipsis="1" /><planeobj id="focus" texture0="_common_texture_button_glow" blend="1" /></style_button>
+    <style_text id="subscription_name" textobj="label"><textobj id="label" font_size="18" font_color="1,1,1,1" align_x="0" align_y="1" ellipsis="1" /></style_text>
+    <style_button id="shorts_subscribe" bg_obj="background" label_obj="label" glow_obj="glow" left_margin="8" right_margin="8" top_margin="6" bottom_margin="6" adjust_min_size="120, 44">
+      <planeobj id="background" texture0="_common_texture_dialog_fill_white" color="1,0.04,0.04,1" />
+      <textobj id="label" font_size="20" bold="1" font_color="1,1,1,1" align_x="1" align_y="1" adjust_x="1" adjust_y="1" />
+      <planeobj id="glow" texture0="_common_texture_button_glow" blend="2" />
+    </style_button>
+
+    <style_text id="shorts_title_full" textobj="label">
+      <textobj id="label" font_size="24" font_color="1,1,1,1" align_x="0" align_y="0" adjust_x="0" adjust_y="0" word_wrap="1" max_line_count="16" line_pitch="26" enlarge_line_pitch="1" visible_size="316, 416" ellipsis="0" shadow="0" />
+    </style_text>
+    <style_plane id="watch_tabs_bg_left" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.000000000, 0.500000000, 0.796875000" /></style_plane>
+    <style_plane id="watch_tabs_bg_right" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.000000000, 0.500000000, 0.796875000" /></style_plane>
+    <style_plane id="watch_tabs_bg_lift" color="1,1,1,0.18" />
+    <style_plane id="watch_tab_flat" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tab_translucent_v3" scale_mode_x="0" scale_mode_y="0" tex_region="0.149532710, 0, 0.700934579, 1" /></style_plane>
+    <style_plane id="watch_tab_inner_left" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tab_translucent_v3" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0, 0.149532710, 1" /></style_plane>
+    <style_plane id="watch_tab_inner_right" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tab_translucent_v3" scale_mode_x="0" scale_mode_y="0" tex_region="0.850467290, 0, 0.149532710, 1" /></style_plane>
+    <style_plane id="watch_tabs_corner_left_00" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.000000000, 0.028645833, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_corner_left_01" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.015625000, 0.018229167, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_corner_left_02" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.031250000, 0.013020833, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_corner_left_03" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.046875000, 0.010416667, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_corner_left_04" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.062500000, 0.007812500, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_corner_left_05" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.078125000, 0.005208333, 0.031250000" /></style_plane>
+    <style_plane id="watch_tabs_corner_left_06" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.093750000, 0.005208333, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_corner_left_07" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.109375000, 0.002604167, 0.078125000" /></style_plane>
+    <style_plane id="watch_tabs_corner_left_08" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.125000000, 0.002604167, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_corner_left_09" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.140625000, 0.002604167, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_corner_left_10" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.156250000, 0.002604167, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_corner_left_11" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.171875000, 0.002604167, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_corner_right_00" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.471354167, 0.000000000, 0.028645833, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_corner_right_01" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.481770833, 0.015625000, 0.018229167, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_corner_right_02" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.486979167, 0.031250000, 0.013020833, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_corner_right_03" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.489583333, 0.046875000, 0.010416667, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_corner_right_04" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.492187500, 0.062500000, 0.007812500, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_corner_right_05" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.494791667, 0.078125000, 0.005208333, 0.031250000" /></style_plane>
+    <style_plane id="watch_tabs_corner_right_06" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.494791667, 0.093750000, 0.005208333, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_corner_right_07" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.497395833, 0.109375000, 0.002604167, 0.078125000" /></style_plane>
+    <style_plane id="watch_tabs_corner_right_08" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.497395833, 0.125000000, 0.002604167, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_corner_right_09" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.497395833, 0.140625000, 0.002604167, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_corner_right_10" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.497395833, 0.156250000, 0.002604167, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_corner_right_11" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.497395833, 0.171875000, 0.002604167, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_left_48" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.750000000, 0.500000000, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_left_49" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.765625000, 0.500000000, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_left_50" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.781250000, 0.500000000, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_left_51" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.796875000, 0.497395833, 0.093750000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_51_00" color="0.816705882,0.813490196,0.813490196,0.901960784" />
+    <style_plane id="watch_tabs_bottom_left_52" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.812500000, 0.497395833, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_52_00" color="0.810274510,0.807058824,0.807058824,0.976470588" />
+    <style_plane id="watch_tabs_bottom_left_53" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.828125000, 0.497395833, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_53_00" color="0.823137255,0.819921569,0.816705882,0.901960784" />
+    <style_plane id="watch_tabs_bottom_left_54" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.843750000, 0.497395833, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_54_00" color="0.810274510,0.807058824,0.807058824,0.796078431" />
+    <style_plane id="watch_tabs_bottom_left_55" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.859375000, 0.497395833, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_55_00" color="0.800627451,0.797411765,0.797411765,0.549019608" />
+    <style_plane id="watch_tabs_bottom_left_56" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.875000000, 0.497395833, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_56_00" color="0.803843137,0.803843137,0.800627451,0.247058824" />
+    <style_plane id="watch_tabs_bottom_left_57" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.890625000, 0.494791667, 0.031250000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_57_01" color="0.803843137,0.803843137,0.803843137,0.800000000" />
+    <style_plane id="watch_tabs_bottom_left_58" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.906250000, 0.494791667, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_58_01" color="0.807058824,0.807058824,0.803843137,0.270588235" />
+    <style_plane id="watch_tabs_bottom_left_59" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.921875000, 0.492187500, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_59_02" color="0.813490196,0.813490196,0.810274510,0.560784314" />
+    <style_plane id="watch_tabs_bottom_left_60" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.937500000, 0.489583333, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_60_02" color="0.826352941,0.826352941,0.823137255,0.011764706" />
+    <style_plane id="watch_tabs_bottom_edge_left_60_03" color="0.832784314,0.829568627,0.826352941,0.701960784" />
+    <style_plane id="watch_tabs_bottom_left_61" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.953125000, 0.486979167, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_61_03" color="0.829568627,0.826352941,0.826352941,0.007843137" />
+    <style_plane id="watch_tabs_bottom_edge_left_61_04" color="0.829568627,0.826352941,0.823137255,0.564705882" />
+    <style_plane id="watch_tabs_bottom_left_62" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.968750000, 0.481770833, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_62_05" color="0.813490196,0.813490196,0.810274510,0.266666667" />
+    <style_plane id="watch_tabs_bottom_edge_left_62_06" color="0.819921569,0.816705882,0.813490196,0.800000000" />
+    <style_plane id="watch_tabs_bottom_left_63" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.000000000, 0.984375000, 0.471354167, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_left_63_07" color="0.803843137,0.800627451,0.800627451,0.243137255" />
+    <style_plane id="watch_tabs_bottom_edge_left_63_08" color="0.810274510,0.807058824,0.807058824,0.560784314" />
+    <style_plane id="watch_tabs_bottom_edge_left_63_09" color="0.800627451,0.800627451,0.797411765,0.749019608" />
+    <style_plane id="watch_tabs_bottom_edge_left_63_10" color="0.816705882,0.813490196,0.813490196,0.937254902" />
+    <style_plane id="watch_tabs_bottom_right_48" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.750000000, 0.500000000, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_right_49" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.765625000, 0.500000000, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_right_50" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.500000000, 0.781250000, 0.500000000, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_right_51" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.502604167, 0.796875000, 0.497395833, 0.093750000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_51_00" color="0.819921569,0.816705882,0.816705882,0.901960784" />
+    <style_plane id="watch_tabs_bottom_right_52" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.502604167, 0.812500000, 0.497395833, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_52_00" color="0.813490196,0.813490196,0.810274510,0.976470588" />
+    <style_plane id="watch_tabs_bottom_right_53" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.502604167, 0.828125000, 0.497395833, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_53_00" color="0.819921569,0.819921569,0.816705882,0.901960784" />
+    <style_plane id="watch_tabs_bottom_right_54" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.502604167, 0.843750000, 0.497395833, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_54_00" color="0.813490196,0.813490196,0.810274510,0.796078431" />
+    <style_plane id="watch_tabs_bottom_right_55" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.502604167, 0.859375000, 0.497395833, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_55_00" color="0.807058824,0.803843137,0.803843137,0.549019608" />
+    <style_plane id="watch_tabs_bottom_right_56" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.502604167, 0.875000000, 0.497395833, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_56_00" color="0.810274510,0.807058824,0.807058824,0.247058824" />
+    <style_plane id="watch_tabs_bottom_right_57" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.505208333, 0.890625000, 0.494791667, 0.031250000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_57_01" color="0.807058824,0.807058824,0.803843137,0.800000000" />
+    <style_plane id="watch_tabs_bottom_right_58" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.505208333, 0.906250000, 0.494791667, 0.015625" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_58_01" color="0.816705882,0.816705882,0.813490196,0.270588235" />
+    <style_plane id="watch_tabs_bottom_right_59" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.507812500, 0.921875000, 0.492187500, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_59_02" color="0.816705882,0.816705882,0.813490196,0.560784314" />
+    <style_plane id="watch_tabs_bottom_right_60" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.510416667, 0.937500000, 0.489583333, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_60_02" color="0.816705882,0.813490196,0.813490196,0.011764706" />
+    <style_plane id="watch_tabs_bottom_edge_right_60_03" color="0.810274510,0.807058824,0.807058824,0.701960784" />
+    <style_plane id="watch_tabs_bottom_right_61" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.513020833, 0.953125000, 0.486979167, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_61_03" color="0.819921569,0.816705882,0.813490196,0.007843137" />
+    <style_plane id="watch_tabs_bottom_edge_right_61_04" color="0.816705882,0.813490196,0.813490196,0.564705882" />
+    <style_plane id="watch_tabs_bottom_right_62" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.518229167, 0.968750000, 0.481770833, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_62_05" color="0.803843137,0.800627451,0.800627451,0.266666667" />
+    <style_plane id="watch_tabs_bottom_edge_right_62_06" color="0.797411765,0.797411765,0.794196078,0.800000000" />
+    <style_plane id="watch_tabs_bottom_right_63" planeobj="image" color="1,1,1,1"><planeobj id="image" texture0="tex_watch_tabs_background" scale_mode_x="0" scale_mode_y="0" tex_region="0.528645833, 0.984375000, 0.471354167, 0.015625000" /></style_plane>
+    <style_plane id="watch_tabs_bottom_edge_right_63_07" color="0.784549020,0.784549020,0.781333333,0.243137255" />
+    <style_plane id="watch_tabs_bottom_edge_right_63_08" color="0.781333333,0.778117647,0.778117647,0.560784314" />
+    <style_plane id="watch_tabs_bottom_edge_right_63_09" color="0.781333333,0.781333333,0.781333333,0.749019608" />
+    <style_plane id="watch_tabs_bottom_edge_right_63_10" color="0.787764706,0.787764706,0.787764706,0.937254902" />
+  </styletable>
+  <!-- UI text: one string set per language (resource/locale/*.xml, BHBB style).
+       Locales without a translation use English. -->
+  <stringtable>
+    <locale src="locale/en.xml" id="en" />
+    <locale src="locale/en.xml" id="en-gb" />
+    <locale src="locale/en.xml" id="ja" />
+    <locale src="locale/en.xml" id="fr" />
+    <locale src="locale/en.xml" id="es" />
+    <locale src="locale/en.xml" id="de" />
+    <locale src="locale/en.xml" id="it" />
+    <locale src="locale/en.xml" id="nl" />
+    <locale src="locale/en.xml" id="pt" />
+    <locale src="locale/en.xml" id="pt-br" />
+    <locale src="locale/en.xml" id="ru" />
+    <locale src="locale/en.xml" id="ko" />
+    <locale src="locale/zh-t.xml" id="zh-t" />
+    <locale src="locale/zh-s.xml" id="zh-s" />
+    <locale src="locale/en.xml" id="fi" />
+    <locale src="locale/en.xml" id="sv" />
+    <locale src="locale/en.xml" id="da" />
+    <locale src="locale/en.xml" id="no" />
+    <locale src="locale/en.xml" id="pl" />
+    <locale src="locale/en.xml" id="tr" />
+  </stringtable>
+  <texturetable>
+    <texture id="icon_notification" src="texture/notification.png" type="texture/png" />
+    <texture id="icon_notification_all" src="texture/notification_all.png" type="texture/png" />
+    <!-- Firmware slider with its hue shifted from green to red. -->
+    <texture id="tex_player_progress_thumb" src="texture/player_progress_thumb.png" type="texture/png" />
+    <texture id="icon_live0" src="texture/live0.png" type="texture/png" />
+    <texture id="icon_live1" src="texture/live1.png" type="texture/png" />
+    <texture id="icon_live2" src="texture/live2.png" type="texture/png" />
+    <texture id="icon_live3" src="texture/live3.png" type="texture/png" />
+    <texture id="icon_premiere0" src="texture/premiere0.png" type="texture/png" />
+    <texture id="icon_premiere1" src="texture/premiere1.png" type="texture/png" />
+    <texture id="icon_premiere2" src="texture/premiere2.png" type="texture/png" />
+    <texture id="icon_premiere3" src="texture/premiere3.png" type="texture/png" />
+    <texture id="tex_watch_tab_translucent_v3" src="texture/watch_tab_translucent_v3.png" type="texture/png" />
+    <texture id="tex_watch_tab_translucent_v2" src="texture/watch_tab_translucent_v2.png" type="texture/png" />
+    <texture id="tex_watch_tab_translucent" src="texture/watch_tab_translucent.png" type="texture/png" />
+    <texture id="tex_watch_tabs_background" src="texture/watch_tabs_background.png" type="texture/png" />
+    <texture id="tex_watch_tab" src="texture/watch_tab.png" type="texture/png" />
+    <texture id="icon_filter" src="texture/filter.png" type="texture/png" />
+    <texture id="icon_reply" src="texture/reply.png" type="texture/png" />
+    <texture id="icon_like" src="texture/like.png" type="texture/png" />
+    <texture id="icon_like_selected" src="texture/like_selected.png" type="texture/png" />
+    <texture id="icon_dislike" src="texture/dislike.png" type="texture/png" />
+    <texture id="icon_dislike_selected" src="texture/dislike_selected.png" type="texture/png" />
+    <texture id="icon_share" src="texture/share.png" type="texture/png" />
+    <texture id="icon_share_selected" src="texture/share_selected.png" type="texture/png" />
+    <texture id="icon_download" src="texture/download.png" type="texture/png" />
+    <texture id="icon_download_selected" src="texture/download_selected.png" type="texture/png" />
+    <texture id="tex_home_logo" src="texture/brand.png" type="texture/png" />
+    <texture id="icon_home" src="texture/home.png" type="texture/png" />
+    <texture id="icon_home_selected" src="texture/home_selected.png" type="texture/png" />
+    <texture id="icon_shorts" src="texture/shorts.png" type="texture/png" />
+    <texture id="icon_shorts_selected" src="texture/shorts_selected.png" type="texture/png" />
+    <texture id="icon_subscriptions" src="texture/subscriptions.png" type="texture/png" />
+    <texture id="icon_subscriptions_selected" src="texture/subscriptions_selected.png" type="texture/png" />
+    <texture id="icon_account" src="texture/account.png" type="texture/png" />
+    <texture id="icon_account_selected" src="texture/account_selected.png" type="texture/png" />
+    <texture id="icon_play" src="texture/play.gim" type="texture/gim" />
+    <texture id="icon_pause" src="texture/pause.gim" type="texture/gim" />
+    <texture id="icon_quality" src="texture/quality.png" type="texture/png" />
+    <texture id="icon_volume" src="texture/volume.gim" type="texture/gim" />
+    <texture id="icon_restore" src="texture/restore.png" type="texture/png" />
+    <texture id="icon_search" src="texture/search.gim" type="texture/gim" />
+    <texture id="icon_fullscreen" src="texture/fullscreen.png" type="texture/png" />
+    <texture id="icon_message" src="texture/message.png" type="texture/png" />
+    <texture id="icon_message_selected" src="texture/message_selected.png" type="texture/png" />
+    <texture id="icon_search_submit" src="texture/search.png" type="texture/png" />
+    <texture id="icon_search_submit_pressed" src="texture/search_pressed.png" type="texture/png" />
+    <texture id="icon_rotate" src="texture/rotate.png" type="texture/png" />
+    <texture id="icon_rotate_selected" src="texture/rotate_selected.png" type="texture/png" />
+    <texture id="icon_shorts_pause" src="texture/shorts_pause.png" type="texture/png" />
+    <texture id="icon_shorts_play" src="texture/shorts_play.png" type="texture/png" />
+  </texturetable>
+  <filetable />
+</resource>

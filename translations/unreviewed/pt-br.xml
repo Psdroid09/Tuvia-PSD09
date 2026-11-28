@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stringset>
+  <string src="Sair" id="msg_exit" />
+  <string src="Erro de conexão %d" id="msg_err_transport" />
+  <string src="Erro HTTP %ld" id="msg_err_http" />
+  <string src="Resposta vazia (%u bytes)" id="msg_err_empty_response" />
+  <string src="sem dados de stream" id="msg_err_no_stream_data" />
+  <string src="Início" id="msg_tab_home" />
+  <string src="Inscrições" id="msg_tab_subs" />
+  <string src="Conta" id="msg_nav_account" />
+  <string src="Pesquisar" id="msg_tab_search" />
+  <string src="Mais" id="msg_tab_more" />
+  <string src="Filtros de pesquisa" id="msg_search_filters" />
+  <string src="Tipo de resultado" id="msg_search_result_type" />
+  <string src="Inscrito" id="msg_subscribed" />
+  <string src="Notificações" id="msg_notifications" />
+  <string src="Frequência" id="msg_notify_frequency" />
+  <string src="Todas" id="msg_notify_all" />
+  <string src="Personalizadas" id="msg_notify_personalized" />
+  <string src="Nenhuma" id="msg_notify_none" />
+  <string src="Nenhum vídeo" id="msg_no_videos" />
+  <string src="Não foi possível renovar o login" id="msg_err_auth_refresh" />
+  <string src="Qualidade" id="msg_quality_title" />
+  <string src="Qualidade" id="msg_row_quality" />
+  <string src="Reprodução" id="msg_playback" />
+  <string src="Velocidade de reprodução" id="msg_playback_speed" />
+  <string src="Transmissões ao vivo usam a velocidade normal." id="msg_live_normal_speed" />
+  <string src="Baixar vídeo" id="msg_download_title" />
+  <string src="Parar o download?" id="msg_download_stop_title" />
+  <string src="Parar download" id="msg_download_stop" />
+  <string src="Continuar baixando" id="msg_download_keep" />
+  <string src="Configurações" id="msg_settings" />
+  <string src="Idioma" id="msg_row_language" />
+  <string src="Região" id="msg_row_region" />
+  <string src="Automático" id="msg_lang_automatic" />
+  <string src="Qualidade de vídeo preferida" id="msg_pref_video_quality" />
+  <string src="Qualidade das miniaturas" id="msg_pref_thumbnail_quality" />
+  <string src="Baixa (120 px)" id="msg_thumb_low" />
+  <string src="Padrão (320 px)" id="msg_thumb_standard" />
+  <string src="Alta (480 px)" id="msg_thumb_high" />
+  <string src="Sobre o Tuvia" id="msg_about_title" />
+  <string src="Avaliações: Return YouTube Dislike&#10;returnyoutubedislike.com" id="msg_about_video_counts" />
+</stringset>

@@ -1,0 +1,17 @@
+diff --git a/libavcodec/vitadec_video.c b/libavcodec/vitadec_video.c
+index d1d2834..33bbc3e 100644
+--- a/libavcodec/vitadec_video.c
++++ b/libavcodec/vitadec_video.c
+@@ -821,7 +821,11 @@ static av_cold int vita_init(AVCodecContext *avctx)
+ {
+     VitaDecodeContextImpl *ctx = get_ctx_impl(avctx);
+     avctx->pix_fmt = resolve_user_request_format(avctx->pix_fmt);
+-    ctx->option_dr = avctx->pix_fmt == AV_PIX_FMT_VITA_YUV420P || avctx->pix_fmt == AV_PIX_FMT_VITA_NV12;
++    // ViTube: RGBA may also be rendered directly into caller buffers, so the
++    // codec engine's color conversion lands in GPU-mapped memory that the UI
++    // shows as a texture without any CPU copy or conversion.
++    ctx->option_dr = avctx->pix_fmt == AV_PIX_FMT_VITA_YUV420P || avctx->pix_fmt == AV_PIX_FMT_VITA_NV12 ||
++                     avctx->pix_fmt == AV_PIX_FMT_RGBA;
+     ctx->flags = VITA_DECODE_VIDEO_FLAG_INIT_POSTPONED;
+     do_parse_meta_data_raw(avctx, avctx->extradata, avctx->extradata_size, false);
+     return 0;

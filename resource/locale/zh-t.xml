@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stringset>
+  <string src="重試" id="msg_retry" />
+  <string src="完成" id="msg_done" />
+  <string src="取消" id="msg_cancel" />
+  <string src="返回" id="msg_back" />
+  <string src="離開" id="msg_exit" />
+  <string src="清除資料" id="msg_clear_data" />
+  <string src="這會刪除 Tuvia 在這台 Vita 上儲存的所有資料：登入、設定、觀看記錄、搜尋記錄和下載的影片，而且無法復原。&#10;&#10;Tuvia 會關閉，下次開啟時會恢復成剛安裝的狀態。" id="msg_clear_data_confirm" />
+  <string src="Tuvia 無法準備清除資料，請再試一次。" id="msg_err_clear_data" />
+  <string src="重新整理" id="msg_refresh" />
+  <string src="用觸控或方向鍵瀏覽影片。" id="msg_app_hint" />
+  <string src="無法載入" id="msg_unable_to_load" />
+  <string src="無法載入。" id="msg_unable_to_load_dot" />
+  <string src="啟動失敗" id="msg_startup_failed" />
+  <string src="無法初始化網路。" id="msg_err_net_init" />
+  <string src="無法啟動網路工作程序。" id="msg_err_network_worker" />
+  <string src="要求失敗。請檢查 Wi-Fi 後再試一次。" id="msg_err_request" />
+  <string src="系統視窗無法使用，請重新啟動 Tuvia 後再試一次。" id="msg_err_dialog_unavailable" />
+  <string src="無法開啟確認視窗。" id="msg_err_confirm_dialog" />
+  <string src="連線錯誤 %d" id="msg_err_transport" />
+  <string src="HTTP 錯誤 %ld" id="msg_err_http" />
+  <string src="回應為空（%u 位元組）" id="msg_err_empty_response" />
+  <string src="沒有串流資料" id="msg_err_no_stream_data" />
+  <string src="首頁" id="msg_tab_home" />
+  <string src="Shorts" id="msg_nav_shorts" />
+  <string src="訂閱" id="msg_tab_subs" />
+  <string src="個人" id="msg_nav_account" />
+  <string src="搜尋" id="msg_tab_search" />
+  <string src="更多" id="msg_tab_more" />
+  <string src="觀看紀錄" id="msg_history" />
+  <string src="全部" id="msg_cat_all" />
+  <string src="新聞" id="msg_cat_news" />
+  <string src="Podcast" id="msg_cat_podcasts" />
+  <string src="音樂" id="msg_cat_music" />
+  <string src="直播" id="msg_cat_live" />
+  <string src="無法載入影片。" id="msg_err_load_videos" />
+  <string src="沒有影片。請試試搜尋，或重新整理首頁。" id="msg_empty_home" />
+  <string src="尚無觀看紀錄。" id="msg_empty_history" />
+  <string src="無法載入 YouTube 觀看紀錄。" id="msg_err_history_load" />
+  <string src="YouTube 傳回的觀看紀錄無法讀取。" id="msg_err_history_page" />
+  <string src="尚無最近的搜尋。" id="msg_no_recent_searches" />
+  <string src="無法讀取搜尋字詞。" id="msg_err_read_search" />
+  <string src="請輸入搜尋字詞。" id="msg_enter_search" />
+  <string src="搜尋篩選" id="msg_search_filters" />
+  <string src="結果類型" id="msg_search_result_type" />
+  <string src="全部" id="msg_filter_all" />
+  <string src="影片" id="msg_filter_videos" />
+  <string src="頻道" id="msg_filter_channels" />
+  <string src="播放清單" id="msg_playlist" />
+  <string src="無法建立搜尋結果頁面。" id="msg_err_search_page" />
+  <string src="無法載入搜尋結果。" id="msg_err_search_load" />
+  <string src="沒有結果。" id="msg_no_results" />
+  <string src="訂閱" id="msg_subscribe" />
+  <string src="已訂閱" id="msg_subscribed" />
+  <string src="取消訂閱" id="msg_unsubscribe" />
+  <string src="要取消訂閱「%s」嗎？" id="msg_unsubscribe_from" />
+  <string src="要取消訂閱這個頻道嗎？" id="msg_unsubscribe_this" />
+  <string src="登入後才能訂閱這個頻道。" id="msg_signin_to_subscribe" />
+  <string src="訂閱內容" id="msg_subscriptions" />
+  <string src="登入後才能載入你的訂閱內容。" id="msg_signin_for_subs" />
+  <string src="通知" id="msg_notifications" />
+  <string src="通知頻率" id="msg_notify_frequency" />
+  <string src="全部" id="msg_notify_all" />
+  <string src="個人化" id="msg_notify_personalized" />
+  <string src="不接收" id="msg_notify_none" />
+  <string src="頻道" id="msg_channel" />
+  <string src="影片" id="msg_channel_tab_videos" />
+  <string src="貼文" id="msg_channel_tab_posts" />
+  <string src="簡介" id="msg_channel_tab_info" />
+  <string src="播放清單" id="msg_playlists" />
+  <string src="說明" id="msg_description" />
+  <string src="沒有影片。" id="msg_no_videos" />
+  <string src="沒有 Shorts。" id="msg_no_shorts" />
+  <string src="沒有播放清單。" id="msg_no_playlists" />
+  <string src="沒有貼文。" id="msg_no_posts" />
+  <string src="這個頻道沒有說明。" id="msg_no_channel_description" />
+  <string src="找不到這部影片的頻道。" id="msg_err_channel_for_video" />
+  <string src="找不到這個頻道。" id="msg_err_find_channel" />
+  <string src="無法開啟這個頻道的播放清單分頁。" id="msg_err_playlists_tab" />
+  <string src="無法載入這張圖片。" id="msg_err_image_load" />
+  <string src="我的頻道" id="msg_my_channel" />
+  <string src="下載內容" id="msg_downloads" />
+  <string src="這個帳戶沒有 YouTube 頻道。" id="msg_no_channel" />
+  <string src="登入後才能查看已儲存的播放清單。" id="msg_signin_for_playlists" />
+  <string src="沒有已下載的影片。" id="msg_empty_downloads" />
+  <string src="這個播放清單沒有影片。" id="msg_empty_playlist" />
+  <string src="沒有已儲存的播放清單。" id="msg_empty_saved_playlists" />
+  <string src="登入" id="msg_sign_in" />
+  <string src="登出" id="msg_sign_out" />
+  <string src="要在這台 Vita 上登出 YouTube 嗎？" id="msg_sign_out_confirm" />
+  <string src="用手機掃描即可登入。&#10;&#10;或開啟&#10;%s&#10;並輸入這裡顯示的代碼。" id="msg_signin_qr" />
+  <string src="在手機或電腦上開啟&#10;%s&#10;&#10;輸入代碼：%s&#10;&#10;等待登入中…" id="msg_signin_code" />
+  <string src="登入成功。" id="msg_signin_ok" />
+  <string src="已登入，但無法儲存登入憑證。" id="msg_signin_token_failed" />
+  <string src="登入代碼已過期，請再試一次。" id="msg_signin_expired" />
+  <string src="無法顯示系統登入視窗。" id="msg_err_signin_dialog" />
+  <string src="無法更新登入狀態" id="msg_err_auth_refresh" />
+  <string src="推薦" id="msg_suggested" />
+  <string src="留言" id="msg_comments" />
+  <string src="熱門" id="msg_sort_top" />
+  <string src="最新" id="msg_sort_newest" />
+  <string src="返回留言" id="msg_back_to_comments" />
+  <string src="%s 個讚" id="msg_comment_likes" />
+  <string src="%s 則回覆" id="msg_comment_replies" />
+  <string src="查看回覆" id="msg_view_replies" />
+  <string src="沒有回覆。" id="msg_no_replies" />
+  <string src="這部影片沒有留言。" id="msg_no_comments" />
+  <string src="沒有已儲存的留言。" id="msg_no_saved_comments" />
+  <string src="&#10;&#10;［留言過長，已截短］" id="msg_comment_shortened" />
+  <string src="YouTube 使用者" id="msg_youtube_user" />
+  <string src="無法載入留言（HTTP %ld），請重試。" id="msg_err_comments_http" />
+  <string src="YouTube 未提供這部影片的最新排序。" id="msg_err_no_newest" />
+  <string src="重新載入詳細資訊" id="msg_retry_details" />
+  <string src="無法載入影片詳細資訊。" id="msg_err_details" />
+  <string src="沒有說明。" id="msg_no_description" />
+  <string src="無法取得說明。" id="msg_description_unavailable" />
+  <string src="&#10;&#10;［說明已截短］" id="msg_description_shortened" />
+  <string src="無法載入推薦影片。" id="msg_err_recommendations" />
+  <string src="不適用" id="msg_not_applicable" />
+  <string src="開啟原始影片" id="msg_open_original" />
+  <string src="評分影片" id="msg_rate_video" />
+  <string src="登入後才能對這部影片按讚或倒讚。" id="msg_signin_to_rate" />
+  <string src="評分未儲存" id="msg_rating_not_saved" />
+  <string src="請重新登入後再評分這部影片。" id="msg_err_rate_signin" />
+  <string src="YouTube 無法儲存評分（HTTP %ld）。請檢查網路連線或重新登入。" id="msg_err_rate_http" />
+  <string src="分享" id="msg_share" />
+  <string src="分享影片" id="msg_share_video" />
+  <string src="%s&#10;&#10;https://youtu.be/%s&#10;&#10;掃描即可在手機上開啟。" id="msg_share_qr_body" />
+  <string src="在瀏覽器中開啟" id="msg_open_in_browser" />
+  <string src="無法顯示系統分享視窗。" id="msg_err_share_dialog" />
+  <string src="無法開啟瀏覽器（0x%08x）。" id="msg_err_browser" />
+  <string src="無法建立 QR 碼。" id="msg_err_qr" />
+  <string src="畫質" id="msg_quality_title" />
+  <string src="影片畫質" id="msg_row_quality" />
+  <string src="播放" id="msg_playback" />
+  <string src="播放速度" id="msg_playback_speed" />
+  <string src="直播只能以正常速度播放。" id="msg_live_normal_speed" />
+  <string src="這部影片沒有其他解析度。" id="msg_no_more_resolutions" />
+  <string src="直播會盡量使用你偏好的影片畫質。" id="msg_live_quality" />
+  <string src="無法切換到這個解析度。" id="msg_err_switch_quality" />
+  <string src="播放要求失敗" id="msg_playback_request_failed" />
+  <string src="重試影片" id="msg_retry_video" />
+  <string src="播放失敗。請返回並重新開啟影片。" id="msg_playback_failed" />
+  <string src="播放完畢" id="msg_finished" />
+  <string src="無法配置影片畫面。" id="msg_err_video_image" />
+  <string src="不支援的解碼畫面格式。" id="msg_err_image_layout" />
+  <string src="這個直播還沒開始。" id="msg_err_not_started" />
+  <string src="YouTube 未傳回可播放的 Shorts 清單。" id="msg_err_shorts_sequence" />
+  <string src="下載" id="msg_download" />
+  <string src="下載影片" id="msg_download_title" />
+  <string src="儲存到 ux0:data/Tuvia/downloads。播放會在背景繼續。" id="msg_download_body" />
+  <string src="%s&#10;&#10;%.1f / %.1f MB&#10;&#10;下載期間可繼續播放。" id="msg_download_progress" />
+  <string src="%s&#10;&#10;已下載 %.1f MB。&#10;&#10;下載期間可繼續播放。" id="msg_download_progress_unknown" />
+  <string src="要停止下載嗎？" id="msg_download_stop_title" />
+  <string src="停止下載" id="msg_download_stop" />
+  <string src="繼續下載" id="msg_download_keep" />
+  <string src="下載完成" id="msg_download_saved" />
+  <string src="已儲存" id="msg_download_saved_short" />
+  <string src="下載失敗" id="msg_download_failed" />
+  <string src="MP4 檔案會儲存在 ux0:data/Tuvia/downloads。" id="msg_downloads_location" />
+  <string src="這部影片沒有可下載的 MP4。直播無法儲存。" id="msg_no_download" />
+  <string src="無法開始下載，可能還有其他下載正在進行。請重新開啟影片後再試一次。" id="msg_err_download_start" />
+  <string src="無法開啟已儲存的 MP4。請確認檔案仍在 ux0: 上。" id="msg_err_open_saved" />
+  <string src="這個 MP4 已經儲存過了。" id="msg_err_already_saved" />
+  <string src="無法建立下載。請檢查 ux0: 的可用空間。" id="msg_err_create_download" />
+  <string src="寫入失敗。請檢查 ux0: 的可用空間。" id="msg_err_write" />
+  <string src="下載失敗（HTTP %ld）。請重新開啟影片以更新連結，然後再試一次。" id="msg_err_download_http" />
+  <string src="MP4 不完整，請重試。" id="msg_err_incomplete" />
+  <string src="無法完成儲存 MP4。" id="msg_err_finish_save" />
+  <string src="無法啟動下載工作程序。" id="msg_err_download_worker" />
+  <string src="設定" id="msg_settings" />
+  <string src="語言" id="msg_row_language" />
+  <string src="地區" id="msg_row_region" />
+  <string src="自動" id="msg_lang_automatic" />
+  <string src="偏好的影片畫質" id="msg_pref_video_quality" />
+  <string src="縮圖畫質" id="msg_pref_thumbnail_quality" />
+  <string src="低（120 像素）" id="msg_thumb_low" />
+  <string src="標準（320 像素）" id="msg_thumb_standard" />
+  <string src="高（480 像素）" id="msg_thumb_high" />
+  <string src="關於 Tuvia" id="msg_about_title" />
+  <string src="影片評價數據：Return YouTube Dislike&#10;returnyoutubedislike.com" id="msg_about_video_counts" />
+  <string src="版本 %s" id="msg_about_version" />
+  <string src="偵錯" id="msg_debug_menu" />
+  <string src="演示模式" id="msg_demo_mode" />
+  <string src="關閉" id="msg_off" />
+  <string src="開啟" id="msg_on" />
+  <string src="無法儲存這項設定。" id="msg_err_save_pref" />
+  <string src="系統設定仍在載入中，請返回後稍後再試。" id="msg_err_settings_loading" />
+  <string src="無法開啟系統設定。請重新啟動 Tuvia 後再試一次。" id="msg_err_settings_open" />
+  <string src="無法顯示系統設定頁面，請返回後再試一次。" id="msg_err_settings_show" />
+  <string src="找不到系統設定模組，已停用原生設定。" id="msg_err_settings_module" />
+  <string src="Sony libc 未載入，已停用設定。" id="msg_err_settings_libc" />
+  <string src="AppSettings 未載入，已停用設定。" id="msg_err_settings_appsettings" />
+</stringset>

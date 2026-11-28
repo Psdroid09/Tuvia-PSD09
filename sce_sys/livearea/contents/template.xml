@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<livearea style="a3" format-ver="01.00" content-rev="1">
+  <livearea-background>
+    <image>bg0.png</image>
+  </livearea-background>
+  <gate>
+    <startup-image>startup.png</startup-image>
+  </gate>
+  <frame id="frame1">
+    <liveitem default="on">
+      <image align="center" valign="center" origin="frame" width="108" height="121" x="5" y="58">frame1.png</image>
+      <target>psla:shorts</target>
+    </liveitem>
+  </frame>
+  <frame id="frame2">
+    <liveitem default="on">
+      <image align="center" valign="center" origin="frame" width="110" height="91" x="-8" y="64">frame2.png</image>
+      <target>psla:search</target>
+    </liveitem>
+  </frame>
+  <frame id="frame3">
+    <liveitem default="on">
+      <image align="center" valign="center" origin="frame" width="130" height="130" x="98" y="41">frame3.png</image>
+      <target>psla:subscriptions</target>
+    </liveitem>
+  </frame>
+  <frame id="frame4">
+    <liveitem default="on">
+      <image align="center" valign="center" origin="frame" width="98" height="52" x="6" y="-31">frame4.png</image>
+    </liveitem>
+  </frame>
+  <frame id="frame5">
+    <liveitem default="on">
+      <image align="center" valign="center" origin="frame" width="116" height="112" x="-100" y="38">frame5.png</image>
+      <target>psla:account</target>
+    </liveitem>
+  </frame>
+</livearea>

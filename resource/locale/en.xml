@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stringset>
+  <string src="Retry" id="msg_retry" />
+  <string src="Done" id="msg_done" />
+  <string src="Cancel" id="msg_cancel" />
+  <string src="Back" id="msg_back" />
+  <string src="Exit" id="msg_exit" />
+  <string src="Clear data" id="msg_clear_data" />
+  <string src="Deletes your sign-in, settings, history and downloaded videos on this Vita. This cannot be undone. Tuvia then closes and starts fresh." id="msg_clear_data_confirm" />
+  <string src="Tuvia could not prepare to clear its data. Please try again." id="msg_err_clear_data" />
+  <string src="Refresh" id="msg_refresh" />
+  <string src="Browse videos with touch or the directional buttons." id="msg_app_hint" />
+  <string src="Unable to load" id="msg_unable_to_load" />
+  <string src="Unable to load." id="msg_unable_to_load_dot" />
+  <string src="Startup failed" id="msg_startup_failed" />
+  <string src="Could not initialise networking." id="msg_err_net_init" />
+  <string src="Could not start the network worker." id="msg_err_network_worker" />
+  <string src="Request failed. Check Wi-Fi and try again." id="msg_err_request" />
+  <string src="The system dialog is unavailable. Please restart Tuvia and try again." id="msg_err_dialog_unavailable" />
+  <string src="Could not open the confirmation dialog." id="msg_err_confirm_dialog" />
+  <string src="Connection error %d" id="msg_err_transport" />
+  <string src="HTTP error %ld" id="msg_err_http" />
+  <string src="Empty response (%u bytes)" id="msg_err_empty_response" />
+  <string src="no stream data" id="msg_err_no_stream_data" />
+  <string src="Home" id="msg_tab_home" />
+  <string src="Shorts" id="msg_nav_shorts" />
+  <string src="Subs" id="msg_tab_subs" />
+  <string src="Account" id="msg_nav_account" />
+  <string src="Search" id="msg_tab_search" />
+  <string src="More" id="msg_tab_more" />
+  <string src="History" id="msg_history" />
+  <string src="All" id="msg_cat_all" />
+  <string src="News" id="msg_cat_news" />
+  <string src="Podcasts" id="msg_cat_podcasts" />
+  <string src="Music" id="msg_cat_music" />
+  <string src="Live" id="msg_cat_live" />
+  <string src="Unable to load videos." id="msg_err_load_videos" />
+  <string src="No videos. Try Search or refresh your home feed." id="msg_empty_home" />
+  <string src="No watch history yet." id="msg_empty_history" />
+  <string src="Couldn't load YouTube history." id="msg_err_history_load" />
+  <string src="YouTube returned an unreadable history page." id="msg_err_history_page" />
+  <string src="No recent searches yet." id="msg_no_recent_searches" />
+  <string src="Could not read the search term." id="msg_err_read_search" />
+  <string src="Enter a search term." id="msg_enter_search" />
+  <string src="Search filters" id="msg_search_filters" />
+  <string src="Result type" id="msg_search_result_type" />
+  <string src="All" id="msg_filter_all" />
+  <string src="Videos" id="msg_filter_videos" />
+  <string src="Channels" id="msg_filter_channels" />
+  <string src="Playlist" id="msg_playlist" />
+  <string src="Could not create the search results page." id="msg_err_search_page" />
+  <string src="Could not load search results." id="msg_err_search_load" />
+  <string src="No results." id="msg_no_results" />
+  <string src="Subscribe" id="msg_subscribe" />
+  <string src="Subscribed" id="msg_subscribed" />
+  <string src="Unsubscribe" id="msg_unsubscribe" />
+  <string src="Unsubscribe from %s?" id="msg_unsubscribe_from" />
+  <string src="Unsubscribe from this channel?" id="msg_unsubscribe_this" />
+  <string src="Sign in to subscribe to this channel." id="msg_signin_to_subscribe" />
+  <string src="Subscriptions" id="msg_subscriptions" />
+  <string src="Sign in to load your subscriptions." id="msg_signin_for_subs" />
+  <string src="Notifications" id="msg_notifications" />
+  <string src="Frequency" id="msg_notify_frequency" />
+  <string src="All" id="msg_notify_all" />
+  <string src="Personalized" id="msg_notify_personalized" />
+  <string src="None" id="msg_notify_none" />
+  <string src="Channel" id="msg_channel" />
+  <string src="Video" id="msg_channel_tab_videos" />
+  <string src="Posts" id="msg_channel_tab_posts" />
+  <string src="info" id="msg_channel_tab_info" />
+  <string src="Playlists" id="msg_playlists" />
+  <string src="Description" id="msg_description" />
+  <string src="No videos." id="msg_no_videos" />
+  <string src="No Shorts." id="msg_no_shorts" />
+  <string src="No playlists." id="msg_no_playlists" />
+  <string src="No posts." id="msg_no_posts" />
+  <string src="This channel has no description." id="msg_no_channel_description" />
+  <string src="Could not find the channel for this video." id="msg_err_channel_for_video" />
+  <string src="Could not find this channel." id="msg_err_find_channel" />
+  <string src="Could not open this channel's Playlists tab." id="msg_err_playlists_tab" />
+  <string src="Could not load this image." id="msg_err_image_load" />
+  <string src="My Channel" id="msg_my_channel" />
+  <string src="Downloads" id="msg_downloads" />
+  <string src="This account has no YouTube channel." id="msg_no_channel" />
+  <string src="Sign in to view your saved playlists." id="msg_signin_for_playlists" />
+  <string src="No downloaded videos." id="msg_empty_downloads" />
+  <string src="No videos in this playlist." id="msg_empty_playlist" />
+  <string src="No saved playlists." id="msg_empty_saved_playlists" />
+  <string src="Sign in" id="msg_sign_in" />
+  <string src="Sign out" id="msg_sign_out" />
+  <string src="Sign out of YouTube on this Vita?" id="msg_sign_out_confirm" />
+  <string src="Scan with your phone to sign in.&#10;&#10;Or open&#10;%s&#10;and enter the code shown here." id="msg_signin_qr" />
+  <string src="On your phone or computer, open&#10;%s&#10;&#10;Enter code:  %s&#10;&#10;Waiting for sign-in..." id="msg_signin_code" />
+  <string src="Signed in successfully." id="msg_signin_ok" />
+  <string src="Signed in, but the token could not be saved." id="msg_signin_token_failed" />
+  <string src="Sign-in code expired. Please try again." id="msg_signin_expired" />
+  <string src="The system sign-in dialog could not be displayed." id="msg_err_signin_dialog" />
+  <string src="Could not renew the sign-in" id="msg_err_auth_refresh" />
+  <string src="Suggested" id="msg_suggested" />
+  <string src="Comments" id="msg_comments" />
+  <string src="Top" id="msg_sort_top" />
+  <string src="Newest" id="msg_sort_newest" />
+  <string src="Back to comments" id="msg_back_to_comments" />
+  <string src="%s likes" id="msg_comment_likes" />
+  <string src="%s replies" id="msg_comment_replies" />
+  <string src="View replies" id="msg_view_replies" />
+  <string src="No replies available." id="msg_no_replies" />
+  <string src="No comments available for this video." id="msg_no_comments" />
+  <string src="No saved comments." id="msg_no_saved_comments" />
+  <string src="&#10;&#10;[Long comment shortened]" id="msg_comment_shortened" />
+  <string src="YouTube user" id="msg_youtube_user" />
+  <string src="Comments could not be loaded (HTTP %ld). Please retry." id="msg_err_comments_http" />
+  <string src="YouTube did not provide newest-first sorting for this video." id="msg_err_no_newest" />
+  <string src="Retry details" id="msg_retry_details" />
+  <string src="Video details could not be loaded." id="msg_err_details" />
+  <string src="No description available." id="msg_no_description" />
+  <string src="Description unavailable." id="msg_description_unavailable" />
+  <string src="&#10;&#10;[Description shortened]" id="msg_description_shortened" />
+  <string src="Recommendations could not be loaded." id="msg_err_recommendations" />
+  <string src="Not applicable" id="msg_not_applicable" />
+  <string src="Open original video" id="msg_open_original" />
+  <string src="Rate video" id="msg_rate_video" />
+  <string src="Sign in to like or dislike this video." id="msg_signin_to_rate" />
+  <string src="Rating was not saved" id="msg_rating_not_saved" />
+  <string src="Sign in again to rate this video." id="msg_err_rate_signin" />
+  <string src="YouTube could not save the rating (HTTP %ld). Check your connection or sign in again." id="msg_err_rate_http" />
+  <string src="Share" id="msg_share" />
+  <string src="Share video" id="msg_share_video" />
+  <string src="%s&#10;&#10;https://youtu.be/%s&#10;&#10;Scan to open on your phone." id="msg_share_qr_body" />
+  <string src="Open in browser" id="msg_open_in_browser" />
+  <string src="The system share dialog could not be displayed." id="msg_err_share_dialog" />
+  <string src="The browser could not be opened (0x%08x)." id="msg_err_browser" />
+  <string src="Cannot create the QR code." id="msg_err_qr" />
+  <string src="Quality" id="msg_quality_title" />
+  <string src="Video quality" id="msg_row_quality" />
+  <string src="Playback" id="msg_playback" />
+  <string src="Playback speed" id="msg_playback_speed" />
+  <string src="Live playback uses normal speed." id="msg_live_normal_speed" />
+  <string src="No additional resolutions are available for this video." id="msg_no_more_resolutions" />
+  <string src="Live streams follow your preferred video quality when available." id="msg_live_quality" />
+  <string src="Could not switch to this resolution." id="msg_err_switch_quality" />
+  <string src="Playback request failed" id="msg_playback_request_failed" />
+  <string src="Retry video" id="msg_retry_video" />
+  <string src="Playback failed. Go back and open the video to retry." id="msg_playback_failed" />
+  <string src="Finished" id="msg_finished" />
+  <string src="Unable to allocate the video image." id="msg_err_video_image" />
+  <string src="Unsupported decoded image layout." id="msg_err_image_layout" />
+  <string src="This broadcast has not started yet." id="msg_err_not_started" />
+  <string src="YouTube did not return a playable Shorts sequence." id="msg_err_shorts_sequence" />
+  <string src="Download" id="msg_download" />
+  <string src="Download video" id="msg_download_title" />
+  <string src="Save to ux0:data/Tuvia/downloads. Playback continues in the background." id="msg_download_body" />
+  <string src="%s&#10;&#10;%.1f / %.1f MB&#10;&#10;Playback continues while downloading." id="msg_download_progress" />
+  <string src="%s&#10;&#10;%.1f MB downloaded.&#10;&#10;Playback continues while downloading." id="msg_download_progress_unknown" />
+  <string src="Stop downloading?" id="msg_download_stop_title" />
+  <string src="Stop download" id="msg_download_stop" />
+  <string src="Keep downloading" id="msg_download_keep" />
+  <string src="Download saved" id="msg_download_saved" />
+  <string src="Saved" id="msg_download_saved_short" />
+  <string src="Download failed" id="msg_download_failed" />
+  <string src="MP4 files are saved in ux0:data/Tuvia/downloads." id="msg_downloads_location" />
+  <string src="No downloadable MP4 is available for this video. Live streams cannot be saved." id="msg_no_download" />
+  <string src="Cannot start this download. Another transfer may still be running. Reopen the video and retry." id="msg_err_download_start" />
+  <string src="The saved MP4 could not be opened. Check that the file is still on ux0:." id="msg_err_open_saved" />
+  <string src="This MP4 is already saved." id="msg_err_already_saved" />
+  <string src="Cannot create the download. Check free space on ux0:." id="msg_err_create_download" />
+  <string src="Writing failed. Check free space on ux0:." id="msg_err_write" />
+  <string src="Download failed (HTTP %ld). Reopen the video to refresh its link, then retry." id="msg_err_download_http" />
+  <string src="The MP4 was incomplete. Please retry." id="msg_err_incomplete" />
+  <string src="Could not finish saving the MP4." id="msg_err_finish_save" />
+  <string src="Cannot start the download worker." id="msg_err_download_worker" />
+  <string src="Settings" id="msg_settings" />
+  <string src="Language" id="msg_row_language" />
+  <string src="Region" id="msg_row_region" />
+  <string src="Automatic" id="msg_lang_automatic" />
+  <string src="Preferred video quality" id="msg_pref_video_quality" />
+  <string src="Thumbnail quality" id="msg_pref_thumbnail_quality" />
+  <string src="Low (120 px)" id="msg_thumb_low" />
+  <string src="Standard (320 px)" id="msg_thumb_standard" />
+  <string src="High (480 px)" id="msg_thumb_high" />
+  <string src="About Tuvia" id="msg_about_title" />
+  <string src="Video counts: Return YouTube Dislike&#10;returnyoutubedislike.com" id="msg_about_video_counts" />
+  <string src="Version %s" id="msg_about_version" />
+  <string src="Debug" id="msg_debug_menu" />
+  <string src="Demo mode" id="msg_demo_mode" />
+  <string src="Off" id="msg_off" />
+  <string src="On" id="msg_on" />
+  <string src="Could not save this preference." id="msg_err_save_pref" />
+  <string src="System settings are still loading. Go back and try again shortly." id="msg_err_settings_loading" />
+  <string src="System settings could not be opened. Please restart Tuvia and try again." id="msg_err_settings_open" />
+  <string src="The system settings page could not be displayed. Go back and try again." id="msg_err_settings_show" />
+  <string src="Settings module absent; native callbacks suppressed" id="msg_err_settings_module" />
+  <string src="Sony libc did not load; settings disabled" id="msg_err_settings_libc" />
+  <string src="AppSettings did not load; settings disabled" id="msg_err_settings_appsettings" />
+</stringset>

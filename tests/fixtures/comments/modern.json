@@ -1,0 +1,23 @@
+{
+  "onResponseReceivedEndpoints": [{"reloadContinuationItemsCommand": {
+    "targetId": "comments-section", "continuationItems": [
+      {"commentsHeaderRenderer":{"sortMenu":{"sortFilterSubMenuRenderer":{"subMenuItems":[
+        {"title":"Top","serviceEndpoint":{"continuationCommand":{"token":"sort-top"}}},
+        {"title":"Newest","serviceEndpoint":{"continuationCommand":{"token":"sort-new"}}}
+      ]}}}},
+      {"commentThreadRenderer": {
+        "commentViewModel":{"commentViewModel":{"commentKey":"entity-A","toolbarStateKey":"toolbar-A"}},
+        "replies":{"commentRepliesRenderer":{"contents":[{"continuationItemRenderer":{"continuationEndpoint":{"continuationCommand":{"token":"reply-A"}}}}]}}
+      }},
+      {"commentThreadRenderer": {
+        "commentViewModel":{"commentViewModel":{"commentKey":"entity-B","toolbarStateKey":"toolbar-B"}},
+        "replies":{"commentRepliesRenderer":{"contents":[{"continuationItemRenderer":{"continuationEndpoint":{"continuationCommand":{"token":"reply-B"}}}}]}}
+      }},
+      {"continuationItemRenderer":{"continuationEndpoint":{"continuationCommand":{"token":"main-next"}}}}
+    ]
+  }}],
+  "frameworkUpdates":{"entityBatchUpdate":{"mutations":[
+    {"payload":{"commentEntityPayload":{"key":"entity-B","properties":{"commentId":"comment-B","content":{"content":"Message B / 中文 🙂"},"publishedTime":"2 days ago","toolbarStateKey":"toolbar-B"},"author":{"displayName":"author-B"},"toolbar":{"likeCountNotliked":"123","replyCount":"4"}}}},
+    {"payload":{"commentEntityPayload":{"key":"entity-A","properties":{"commentId":"comment-A","content":{"content":"Message A / 中文 🙂"},"publishedTime":"2 days ago","toolbarStateKey":"toolbar-A"},"author":{"displayName":"author-A","avatarThumbnailUrl":"https://yt3.ggpht.com/author-A=s88"},"toolbar":{"likeCountNotliked":"123","replyCount":"4"}}}}
+  ]}}
+}

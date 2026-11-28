@@ -1,0 +1,7 @@
+Sonic, copyright Bill Cox, Apache-2.0.
+Source https://github.com/waywardgeek/sonic
+Commit b93885dcb70aae50c6f76b0fe4e0868f029a077e
+sonic.h and LICENSE are copied unchanged.
+Local change to sonic.c: use the stronger stereo channel for pitch analysis
+when the mono mix nearly cancels. Output audio remains stereo. This avoids
+antiphase cancellation in the AMDF pitch detector; tested at 0.5x..2x.
