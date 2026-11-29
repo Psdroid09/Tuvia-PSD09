@@ -12,7 +12,7 @@ void vt_paf_log(const char *message) {
 }
 
 int vt_paf_load(void) {
-    vt_paf_log("Starting native runtime probe 01.72 (network and hardware playback)");
+    vt_paf_log("Starting native runtime probe 01.00 (network and hardware playback)");
     struct {
         unsigned heap_size;
         int a2, a3, dialog_mode, heap_option1, heap_option2;

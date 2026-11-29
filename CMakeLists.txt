@@ -108,7 +108,7 @@ add_custom_command(OUTPUT "${VITUBE_PAF_APPLICATION_SELF}"
     "${CMAKE_SOURCE_DIR}/tools/patch_paf_self_boot.py" VERBATIM)
 vita_create_vpk(Tuvia.vpk "TUVI00001"
   "${VITUBE_PAF_APPLICATION_SELF}"
-  VERSION "01.72" NAME "Tuvia"
+  VERSION "01.00" NAME "Tuvia"
   FILE "${VITUBE_PAF_RESOURCE}" resource/vitube.rco
   FILE sce_sys/icon0.png sce_sys/icon0.png
   FILE sce_sys/pic0.png sce_sys/pic0.png

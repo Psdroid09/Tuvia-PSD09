@@ -207,7 +207,7 @@ void show_app_settings() {
     // "Version 01.xx" above the credits. Tapping this text 20 times opens the
     // hidden Debug menu.
     static char version[64], about_body[256];
-    snprintf(version, sizeof version, vt_str(S_ABOUT_VERSION), "01.72");
+    snprintf(version, sizeof version, vt_str(S_ABOUT_VERSION), "01.00");
     snprintf(about_body, sizeof about_body, "%s\n%s", version, vt_str(S_ABOUT_VIDEO_COUNTS));
     const VtSettingsAbout about = {vt_str(S_ABOUT_TITLE), about_body, debug_unlock_taps, debug_menu_action};
     // Leaving is the PS button; Settings offers a reset instead (confirmed first).
