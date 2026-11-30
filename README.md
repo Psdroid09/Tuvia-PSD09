@@ -27,7 +27,7 @@ Tuvia is built on the Vita's own PAF interface framework (ScePaf) and plays vide
 
 ## Installing
 
-1. Download `Tuvia.vpk` from Releases.
+1. Download `Tuvia.vpk` from [Releases](https://github.com/andyajhs/Tuvia/releases).
 2. Install it with VitaShell or another installer.
 3. Open Tuvia from the home screen.
 
