@@ -1,7 +1,6 @@
 /* Tuvia — user-facing text. English is the base; Traditional and Simplified
  * Chinese are complete. Other languages come from contributors, each set
- * proofread by its contributor; translations nobody has proofread are kept
- * in translations/unreviewed/ and are not built in.
+ * proofread by its contributor, in resource/locale/<lang>.xml.
  *
  * Every string the app puts on screen goes through vt_str(). Log lines do
  * NOT: they are developer-facing and stay as they are. Neither do the unit

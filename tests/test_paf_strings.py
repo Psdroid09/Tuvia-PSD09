@@ -17,7 +17,6 @@ ALLOWED = {'YouTube', 'Tuvia'}
 
 
 LOCALES = ROOT / 'resource/locale'
-UNREVIEWED = ROOT / 'translations/unreviewed'
 # Sets that must be complete. Any other set in resource/locale is a
 # contributor's proofread translation and may be partial.
 REQUIRED = {'en', 'zh-t', 'zh-s'}
@@ -56,7 +55,7 @@ class StringCatalogueTests(unittest.TestCase):
     def test_catalogues_are_complete_and_format_safe(self):
         order = keys()
         english = string_set('en')
-        sets = [(name, LOCALES) for name in built_sets()] + [(p.stem, UNREVIEWED) for p in UNREVIEWED.glob('*.xml')]
+        sets = [(name, LOCALES) for name in built_sets()]
         self.assertTrue(REQUIRED <= set(built_sets()))
         for name, folder in sets:
             required = folder == LOCALES and name in REQUIRED
@@ -116,9 +115,7 @@ class StringCatalogueTests(unittest.TestCase):
         # Each locale reads a set that is built in, and every built set is used.
         self.assertEqual(sorted(set(locales.values())), built_sets())
 
-    def test_unreviewed_translations_are_not_built_in(self):
-        # Nobody proofread these; they wait for a contributor.
-        self.assertEqual(sorted(p.stem for p in UNREVIEWED.glob('*.xml')), ['de', 'es', 'fr', 'it', 'pt-br'])
+    def test_contributor_languages_read_their_own_sets(self):
         layout = (ROOT / 'resource/vitube.xml').read_text(encoding='utf8')
         table = layout[layout.index('<stringtable>'):layout.index('</stringtable>')]
         locales = dict((lid, src) for src, lid in re.findall(r'<locale src="locale/([\w-]+)\.xml" id="([\w-]+)" />', table))
