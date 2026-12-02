@@ -120,9 +120,14 @@ class StringCatalogueTests(unittest.TestCase):
         # Nobody proofread these; they wait for a contributor.
         self.assertEqual(sorted(p.stem for p in UNREVIEWED.glob('*.xml')), ['de', 'es', 'fr', 'it', 'pt-br'])
         layout = (ROOT / 'resource/vitube.xml').read_text(encoding='utf8')
-        for name in ['de', 'es', 'fr', 'it', 'pt-br']:
-            self.assertNotIn('locale/%s.xml' % name, layout)
-            self.assertFalse((LOCALES / ('%s.xml' % name)).exists())
+        table = layout[layout.index('<stringtable>'):layout.index('</stringtable>')]
+        locales = dict((lid, src) for src, lid in re.findall(r'<locale src="locale/([\w-]+)\.xml" id="([\w-]+)" />', table))
+        # The languages the app offers already read their own set, so a
+        # contributor only fills in resource/locale/<lang>.xml. Until then the
+        # set is empty and the language stays out of Settings.
+        for lid, name in {'de': 'de', 'es': 'es', 'fr': 'fr', 'it': 'it', 'pt': 'pt-br', 'pt-br': 'pt-br'}.items():
+            self.assertEqual(locales[lid], name)
+            self.assertEqual(string_set(name), {}, name)
         self.assertIn('${VITUBE_PAF_LOCALES}', (ROOT / 'cmake/Paf.cmake').read_text(encoding='utf8'))
         # Read through PAF on the UI thread, before any label is set.
         probe = (ROOT / 'src/paf_ui/probe.cpp').read_text(encoding='utf8')

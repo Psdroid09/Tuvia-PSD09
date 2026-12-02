@@ -1974,18 +1974,20 @@
     <style_plane id="watch_tabs_bottom_edge_right_63_10" color="0.787764706,0.787764706,0.787764706,0.937254902" />
   </styletable>
   <!-- UI text: one string set per language (resource/locale/*.xml, BHBB style).
-       Locales without a translation use English. -->
+       de/es/fr/it/pt-br start empty for contributors to fill in; a language
+       shows up in Settings once its set has a string of its own. Locales the
+       app has no language choice for use English. -->
   <stringtable>
     <locale src="locale/en.xml" id="en" />
     <locale src="locale/en.xml" id="en-gb" />
     <locale src="locale/en.xml" id="ja" />
-    <locale src="locale/en.xml" id="fr" />
-    <locale src="locale/en.xml" id="es" />
-    <locale src="locale/en.xml" id="de" />
-    <locale src="locale/en.xml" id="it" />
+    <locale src="locale/fr.xml" id="fr" />
+    <locale src="locale/es.xml" id="es" />
+    <locale src="locale/de.xml" id="de" />
+    <locale src="locale/it.xml" id="it" />
     <locale src="locale/en.xml" id="nl" />
-    <locale src="locale/en.xml" id="pt" />
-    <locale src="locale/en.xml" id="pt-br" />
+    <locale src="locale/pt-br.xml" id="pt" />
+    <locale src="locale/pt-br.xml" id="pt-br" />
     <locale src="locale/en.xml" id="ru" />
     <locale src="locale/en.xml" id="ko" />
     <locale src="locale/zh-t.xml" id="zh-t" />
