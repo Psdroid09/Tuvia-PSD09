@@ -1,0 +1,54 @@
+name: Build Tuvia PSD09
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      VITASDK: /home/runner/vitasdk
+      VITAWAVE_FFMPEG_JOBS: 4
+      VITA_HTTPS_BUILD_JOBS: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build python3 git curl patch pkg-config libarchive-tools bzip2 xz-utils perl
+      - name: Install VitaSDK
+        run: |
+          git clone --depth 1 https://github.com/vitasdk/vdpm.git "$RUNNER_TEMP/vdpm"
+          "$RUNNER_TEMP/vdpm/bootstrap-vitasdk.sh" --install-dir "$VITASDK"
+          echo "$VITASDK/bin" >> "$GITHUB_PATH"
+          export PATH="$VITASDK/bin:$PATH"
+          vdpm install mbedtls zlib zstd libvita2d
+      - name: Build host CXML tool
+        run: |
+          git clone https://github.com/Princess-of-Sleeping/psp2cxml-tool.git "$RUNNER_TEMP/psp2cxml"
+          git -C "$RUNNER_TEMP/psp2cxml" checkout --detach d971a9a9892c122b4edef15d335326b2a551fec4
+          cmake -S "$RUNNER_TEMP/psp2cxml" -B "$RUNNER_TEMP/cxml-build" -G Ninja -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+          cmake --build "$RUNNER_TEMP/cxml-build" --target psp2cxml-tool --parallel 4
+      - name: Build upstream dependencies
+        run: |
+          bash external/vita-hw-decoder/tools/build-ffmpeg.sh
+          bash external/vita-https/tools/build-curl-mbedtls.sh
+      - name: Build native PAF VPK
+        run: |
+          python3 tools/bootstrap_paf.py --probe --sdk "$VITASDK"
+          cmake -S . -B build/paf-probe -G Ninja -DVITUBE_CXML_TOOL="$RUNNER_TEMP/cxml-build/psp2cxml-tool"
+          cmake --build build/paf-probe --parallel 4
+          test -s build/paf-probe/Tuvia.vpk
+          unzip -t build/paf-probe/Tuvia.vpk
+          cp build/paf-probe/Tuvia.vpk build/paf-probe/Tuvia-PSD09.vpk
+          sha256sum build/paf-probe/Tuvia-PSD09.vpk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tuvia-PSD09-v0.1
+          path: build/paf-probe/Tuvia-PSD09.vpk
+          if-no-files-found: error
