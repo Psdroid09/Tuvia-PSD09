@@ -8,6 +8,7 @@ typedef struct {
     char *data;   /* NUL-terminated */
     size_t len;
     size_t cap;
+    size_t max_len; /* optional response byte limit; 0 = original behavior */
 } http_buf_t;
 
 void http_buf_free(http_buf_t *buf);

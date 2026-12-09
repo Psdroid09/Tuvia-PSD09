@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <string.h>
 
 #include <vita_https.h>
@@ -39,14 +40,21 @@ static VitaHttpsClient *client_for(const char *url) {
 void http_buf_free(http_buf_t *buf) {
     free(buf->data);
     buf->data = NULL;
-    buf->len = buf->cap = 0;
+    buf->len = buf->cap = buf->max_len = 0;
 }
 
 static size_t buf_write(const void *data, size_t size, void *opaque) {
     http_buf_t *buf = opaque;
-    if (buf->len + size + 1 > buf->cap) {
+    if (buf->len == SIZE_MAX || size > SIZE_MAX - buf->len - 1)
+        return 0;
+    if (buf->max_len && (buf->len > buf->max_len ||
+                        size > buf->max_len - buf->len)) return 0;
+    size_t needed = buf->len + size + 1;
+    if (needed > buf->cap) {
         size_t cap = buf->cap ? buf->cap : 16384;
-        while (cap < buf->len + size + 1) cap *= 2;
+        while (cap < needed) cap = cap > SIZE_MAX / 2 ? needed : cap * 2;
+        if (buf->max_len && buf->max_len < SIZE_MAX && cap > buf->max_len + 1)
+            cap = buf->max_len + 1;
         char *grown = realloc(buf->data, cap);
         if (!grown) return 0; /* aborts the transfer */
         buf->data = grown;

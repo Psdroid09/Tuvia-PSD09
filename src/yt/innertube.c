@@ -11,6 +11,7 @@
 
 #include "log.h"
 #include "net/http.h"
+#include "yt/api_recovery_psd09.h"
 #include "yt/oauth.h"
 #include "yt/parse.h"
 #include "yt/search.h"
@@ -252,8 +253,7 @@ static int it_call(const char *endpoint, const char *fields,
     headers[n] = NULL;
 
     long status = 0;
-    int ret = http_post(url, "application/json", payload, strlen(payload),
-                        headers, cancel, out, &status);
+    int ret = psd09_api_post(endpoint, url, payload, headers, cancel, out, &status);
     free(payload);
     if (ret < 0) {
         vt_log("api %s: transport error %d", endpoint, ret);

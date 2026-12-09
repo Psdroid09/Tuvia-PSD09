@@ -1,5 +1,9 @@
 # Tuvia
 
+## Tuvia PSD09 — v0.1 (source patch)
+
+Community fork of [andyajhs/Tuvia](https://github.com/andyajhs/Tuvia), retaining the original PAF interface, playback and credits. PSD09 adds one bounded retry for search, browse and next on HTTP 502/504, or HTTP 400 specifically rejecting the fields filter (retry without filter, maximum 4 MiB response). No retries for account mutations, authentication failures or rate limits. This does not guarantee future YouTube API compatibility. Host simulation passed; VitaSDK build and hardware testing pending. Upstream download instructions below refer to the unmodified original.
+
 <p align="center">
   <img src="./imgs/logo.png" width="200">
 </p>
