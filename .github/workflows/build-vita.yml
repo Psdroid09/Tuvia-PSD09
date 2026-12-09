@@ -27,7 +27,7 @@ jobs:
           "$RUNNER_TEMP/vdpm/bootstrap-vitasdk.sh" --install-dir "$VITASDK"
           echo "$VITASDK/bin" >> "$GITHUB_PATH"
           export PATH="$VITASDK/bin:$PATH"
-          vdpm install mbedtls zlib zstd libvita2d
+          VDPM_NONINTERACTIVE=1 vdpm install mbedtls zlib zstd libvita2d
       - name: Build host CXML tool
         run: |
           git clone https://github.com/Princess-of-Sleeping/psp2cxml-tool.git "$RUNNER_TEMP/psp2cxml"
